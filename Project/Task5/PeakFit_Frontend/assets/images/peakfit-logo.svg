@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 62" role="img" aria-labelledby="title">
+  <title id="title">PeakFit Sports</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 47 25 10l17 28L57 15l21 32" stroke="#2F6BDE" stroke-width="6"/>
+    <path d="m57 15 7 11" stroke="#B9E36A" stroke-width="6"/>
+    <path d="M8 55h68" stroke="#14283D" stroke-width="3"/>
+  </g>
+  <text x="94" y="34" fill="#14283D" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="800" letter-spacing="-1.4">Peak<tspan fill="#2F6BDE">Fit</tspan></text>
+  <text x="96" y="51" fill="#556273" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="2.3">SPORTS</text>
+</svg>
