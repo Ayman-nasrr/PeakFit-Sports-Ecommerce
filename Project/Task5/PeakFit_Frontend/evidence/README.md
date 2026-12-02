@@ -29,6 +29,20 @@ The script starts a temporary local server, opens the pages at the required view
 
 On Windows, double-click `RUN_D4_CAPTURE.bat`.
 
+The repository also contains a GitHub Actions workflow at `.github/workflows/d4-responsive-evidence.yml`. It captures the 18 screenshots and uploads the PDF, PNGs and reports as a downloadable Actions artifact.
+
+## Latest successful capture
+
+[GitHub Actions run — D4 Responsive Evidence](https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce/actions/runs/46780069114)
+
+The run generated 18 full-page Chromium screenshots and an 18-page PDF. The recorded results were:
+- HTTP 200 for all 18 page/viewport runs.
+- Zero horizontal-overflow cases.
+- Zero broken image instances.
+- Zero JavaScript page errors.
+
+The screenshots were produced through Playwright controlling Chromium at the required viewport sizes. They are actual browser renders, not screenshots of the Chrome DevTools panel itself.
+
 ## Manual Chrome DevTools capture
 
 1. Run the site from `PeakFit_Frontend`: `python -m http.server 5500`.
@@ -40,8 +54,4 @@ On Windows, double-click `RUN_D4_CAPTURE.bat`.
 7. Repeat for all six pages and all three viewport sizes.
 8. Combine all 18 screenshots into `D4_Responsive_Design_Evidence.pdf`.
 
-Inspect each screenshot for horizontal scrolling, clipped content, overlapped navigation, unreadable forms and broken images. Investigate any failed automated checks before submission.
-
-## Status
-
-The capture workflow is prepared. The evidence PDF is complete only after screenshots have been generated on the team's machine and visually reviewed.
+Use this manual route only if an instructor explicitly requires evidence showing the Chrome DevTools Device Toolbar. Review every screenshot for clipped content and visual issues before final submission.

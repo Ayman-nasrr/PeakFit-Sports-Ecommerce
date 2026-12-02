@@ -4,7 +4,7 @@ PeakFit Sports is a single-store B2C sports and fitness e-commerce project targe
 
 ## Current GitHub contents
 
-The repository currently contains the Section 5 front-end source code and repository collaboration files. The earlier Sections 1–4 deliverables remain in the team's previously prepared project package and can be added to this repository in a later documentation-sync commit.
+The repository contains the Section 5 front-end source code, shared repository guidelines and the D4 responsive evidence workflow. The earlier Sections 1–4 deliverables remain in the team's previously prepared project package and can be added to this repository in a later documentation-sync commit.
 
 ## Section 5 — Front-End I
 
@@ -35,19 +35,13 @@ Then open [http://localhost:5500](http://localhost:5500).
 - SVG artwork
 - Git and GitHub
 
-### Structure
-```text
-Project/
-└── Task5/
-    ├── README_Section5.md
-    └── PeakFit_Frontend/
-        ├── assets/images/
-        ├── css/
-        ├── js/components/
-        ├── js/data/
-        ├── js/pages/
-        └── evidence/
-```
+## D4 — Responsive evidence
+
+The automated Chromium capture completed successfully. It generated 18 full-page screenshots (six core pages × three viewport sizes) and an 18-page PDF. The latest GitHub Actions run and its downloadable artifact are available here:
+
+[PeakFit D4 Responsive Evidence — GitHub Actions run](https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce/actions/runs/46780069114)
+
+The artifact contains the PDF, all PNG screenshots, a Markdown test report and the JSON results. Browser checks reported zero horizontal-overflow cases, zero broken images, zero JavaScript page errors and HTTP 200 for all 18 page/viewport combinations.
 
 ## Team collaboration
 
