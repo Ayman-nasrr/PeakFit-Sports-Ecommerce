@@ -1,0 +1,36 @@
+/* PeakFit Sports | D4 Style Guide tokens. Keep these values as the UI source of truth. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root {
+  --pf-navy: #14283D;
+  --pf-blue: #2F6BDE;
+  --pf-lime: #B9E36A;
+  --pf-slate: #556273;
+  --pf-canvas: #F5F7FA;
+  --pf-surface: #FFFFFF;
+  --pf-border: #D9E1EA;
+  --pf-text: #1F2937;
+  --pf-muted: #667085;
+  --pf-success: #198754;
+  --pf-warning: #A66B12;
+  --pf-danger: #C43D3D;
+  --pf-info: #2F6BDE;
+  --pf-font: 'Inter', Arial, sans-serif;
+  --pf-h1: 36px;
+  --pf-h2: 28px;
+  --pf-h3: 22px;
+  --pf-body: 16px;
+  --pf-small: 14px;
+  --pf-caption: 12px;
+  --pf-space-1: 4px;
+  --pf-space-2: 8px;
+  --pf-space-3: 12px;
+  --pf-space-4: 16px;
+  --pf-space-6: 24px;
+  --pf-space-8: 32px;
+  --pf-space-12: 48px;
+  --pf-radius-control: 8px;
+  --pf-radius-card: 12px;
+  --pf-radius-panel: 16px;
+  --pf-shadow: 0 8px 28px rgba(20, 40, 61, .07);
+  --pf-container: 1240px;
+}

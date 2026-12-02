@@ -1,0 +1,58 @@
+/* Reusable components */
+.pf-btn { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px; padding: 0 19px; border: 1px solid transparent; border-radius: var(--pf-radius-control); font-size: 13px; font-weight: 750; line-height: 1.2; white-space: nowrap; transition: background .16s ease, border-color .16s ease, transform .16s ease; }
+.pf-btn:hover { transform: translateY(-1px); }
+.pf-btn--primary { background: var(--pf-blue); color: #fff; box-shadow: 0 5px 14px rgba(47,107,222,.16); }
+.pf-btn--primary:hover { background: #235CC4; }
+.pf-btn--secondary { border-color: var(--pf-border); background: var(--pf-surface); color: var(--pf-navy); }
+.pf-btn--secondary:hover { border-color: var(--pf-blue); color: var(--pf-blue); }
+.pf-btn--accent { background: var(--pf-lime); color: var(--pf-navy); }
+.pf-btn--small { min-height: 38px; padding-inline: 13px; font-size: 12px; }
+.pf-btn--full { width: 100%; }
+.pf-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; color: #8A95A4; font-size: 11px; }
+.pf-breadcrumb a { color: var(--pf-slate); }
+.pf-breadcrumb a:hover { color: var(--pf-blue); }
+.pf-breadcrumb-sep { color: #B5BEC8; }
+.pf-category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.pf-category-card { display: flex; min-width: 0; align-items: center; gap: 14px; padding: 14px; border: 1px solid var(--pf-border); border-radius: var(--pf-radius-card); background: var(--pf-surface); transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
+.pf-category-card:hover { transform: translateY(-2px); border-color: #AAC3F0; box-shadow: var(--pf-shadow); }
+.pf-category-icon { display: grid; width: 76px; height: 72px; flex: 0 0 auto; place-items: center; border-radius: 9px; background: var(--pf-canvas); color: var(--pf-blue); font-size: 13px; font-weight: 850; letter-spacing: .06em; }
+.pf-category-card strong { display: block; color: var(--pf-navy); font-size: 13px; line-height: 1.35; }
+.pf-category-card small { display: block; margin-top: 4px; color: var(--pf-muted); font-size: 10px; line-height: 1.5; }
+.pf-category-arrow { margin-left: auto; color: var(--pf-blue); font-size: 20px; }
+.pf-product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.pf-product-card { min-width: 0; overflow: hidden; border: 1px solid var(--pf-border); border-radius: var(--pf-radius-card); background: var(--pf-surface); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.pf-product-card:hover { transform: translateY(-3px); border-color: #B7CAE8; box-shadow: var(--pf-shadow); }
+.pf-product-image { position: relative; display: grid; height: 190px; place-items: center; overflow: hidden; background: #EDF3FA; }
+.pf-product-image img { width: 78%; height: 82%; object-fit: contain; }
+.pf-product-tag { position: absolute; top: 12px; left: 12px; padding: 5px 8px; border-radius: 999px; background: #fff; color: var(--pf-slate); font-size: 9px; font-weight: 800; letter-spacing: .04em; }
+.pf-product-info { padding: 14px; }
+.pf-rating { color: #D7A42F; font-size: 11px; letter-spacing: 1px; }
+.pf-rating span { margin-left: 4px; color: var(--pf-muted); font-size: 10px; letter-spacing: 0; }
+.pf-product-name { min-height: 36px; margin: 8px 0 7px; color: var(--pf-navy); font-size: 13px; font-weight: 750; line-height: 1.4; }
+.pf-product-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.pf-price { color: var(--pf-navy); font-size: 16px; font-weight: 850; }
+.pf-stock { padding: 4px 8px; border-radius: 999px; background: #EAF6EE; color: #146C43; font-size: 9px; font-weight: 750; }
+.pf-stock--out { background: var(--pf-pale-red, #FDECEC); color: #B42318; }
+.pf-alert { display: flex; gap: 10px; padding: 13px 15px; border: 1px solid transparent; border-radius: 9px; font-size: 12px; line-height: 1.5; }
+.pf-alert strong { display: block; margin-bottom: 2px; }
+.pf-alert--info { border-color: #C9DBF7; background: #EAF2FF; color: #1E56B3; }
+.pf-alert--success { border-color: #CBE8D4; background: #EAF6EE; color: #146C43; }
+.pf-alert--warning { border-color: #F0D9A8; background: #FFF6E5; color: #805500; }
+.pf-alert--error { border-color: #F1C6C6; background: #FDECEC; color: #B42318; }
+.pf-toast { position: fixed; z-index: 50; right: 22px; bottom: 22px; width: min(360px, calc(100% - 32px)); padding: 14px 16px; border: 1px solid var(--pf-border); border-radius: 12px; background: #fff; box-shadow: 0 14px 40px rgba(20,40,61,.18); color: var(--pf-navy); opacity: 0; pointer-events: none; transform: translateY(12px); transition: opacity .2s ease, transform .2s ease; }
+.pf-toast.is-visible { opacity: 1; transform: translateY(0); }
+.pf-toast strong { display: block; font-size: 12px; }
+.pf-toast p { margin: 3px 0 0; color: var(--pf-muted); font-size: 11px; }
+.pf-form-field { display: grid; gap: 7px; }
+.pf-form-field label { color: var(--pf-navy); font-size: 12px; font-weight: 750; }
+.pf-input, .pf-select, .pf-textarea { width: 100%; min-height: 46px; padding: 11px 13px; border: 1px solid #BCC7D3; border-radius: var(--pf-radius-control); background: #fff; color: var(--pf-text); font-family: var(--pf-font); font-size: 13px; }
+.pf-textarea { min-height: 140px; resize: vertical; }
+.pf-input:focus, .pf-select:focus, .pf-textarea:focus { border: 2px solid var(--pf-blue); outline: 2px solid rgba(47,107,222,.14); }
+.pf-help { color: var(--pf-muted); font-size: 11px; }
+.pf-pagination { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 34px; }
+.pf-page-number { display: grid; min-width: 38px; height: 38px; place-items: center; border: 1px solid var(--pf-border); border-radius: 8px; background: #fff; color: var(--pf-navy); font-size: 12px; font-weight: 700; }
+.pf-page-number[aria-current="page"] { border-color: var(--pf-blue); background: var(--pf-blue); color: #fff; }
+.pf-btn:disabled { cursor: not-allowed; opacity: .55; transform: none; }
+pf-product-card[hidden] { display: none !important; }
+.pf-gallery-thumb { cursor: pointer; }
+.pf-gallery-thumb:hover { border-color: var(--pf-blue); }
