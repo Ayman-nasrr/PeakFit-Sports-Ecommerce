@@ -1,0 +1,24 @@
+PeakFit Sports - Section 5 source-level validation
+
+Passed during initial source validation:
+- All six HTML pages exist.
+- Each page has one main landmark.
+- All local href/src references in the raw HTML resolve to existing files.
+- No inline style attributes are used in the HTML pages.
+- All JavaScript files pass Node.js syntax checks.
+- All CSS files pass tinycss2 parsing with zero parse errors.
+- Local static server returned HTTP 200 for all six pages and core CSS/JS entry files.
+
+Repository setup completed:
+- Public GitHub repository created: https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce
+- Root README, .gitignore, .gitattributes and CONTRIBUTING.md added.
+- Section 5 HTML, CSS, JavaScript and SVG assets published.
+- D4 responsive evidence workflow and instructions prepared.
+
+Still pending team-side actions:
+- Each of the six team members must contribute genuine commits under their own GitHub account.
+- Run the D4 capture script or follow the manual Chrome DevTools guide on the team's machine.
+- Review all 18 captures, fix any responsive issues, and retain the generated PDF and screenshots.
+- Complete the oral-discussion walkthrough.
+
+Important: Source-level checks are not proof that every responsive layout has passed visual testing. Browser screenshots must be generated and reviewed on the team's machine.
