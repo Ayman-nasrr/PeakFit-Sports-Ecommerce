@@ -40,15 +40,17 @@ jobs:
           cd Project/Task5/PeakFit_Frontend/evidence
           python capture_responsive.py
 
-      - name: Upload D4 evidence
+      - name: Upload D4 evidence and exact repository source snapshot
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: PeakFit-D4-Responsive-Evidence
+          name: PeakFit-D4-and-Section5-Source
           path: |
-            Project/Task5/PeakFit_Frontend/evidence/D4_Responsive_Design_Evidence.pdf
-            Project/Task5/PeakFit_Frontend/evidence/D4_Responsive_Test_Report.md
-            Project/Task5/PeakFit_Frontend/evidence/responsive-test-results.json
-            Project/Task5/PeakFit_Frontend/evidence/screenshots/*.png
+            README.md
+            .gitignore
+            .gitattributes
+            CONTRIBUTING.md
+            .github/workflows/d4-responsive-evidence.yml
+            Project/Task5/**
           if-no-files-found: warn
           retention-days: 30
