@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14283D">
+  <meta name="description" content="Discover affordable gym, home-workout, football and running essentials at PeakFit Sports.">
+  <title>PeakFit Sports | Train Smart. Shop Simple.</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="home">
+  <a class="visually-hidden" href="#main-content">Skip to content</a>
+  <pf-site-header></pf-site-header>
+  <main class="page-main" id="main-content">
+    <div class="container">
+      <section class="pf-hero" aria-labelledby="hero-title">
+        <div class="pf-hero-copy">
+          <span class="eyebrow">Gear up for your goals</span>
+          <h1 class="pf-hero-title" id="hero-title">Build your next<br>best session.</h1>
+          <p>Discover dependable sports and fitness essentials for every rep, run and match. Find the gear that keeps you moving.</p>
+          <a class="pf-btn pf-btn--primary" href="products.html">Explore the collection <span aria-hidden="true">→</span></a>
+          <div class="pf-trust-row" aria-label="PeakFit shopping highlights">
+            <span>Curated essentials</span><span>Clear product details</span><span>Easy shopping journey</span>
+          </div>
+        </div>
+        <div class="pf-hero-art">
+          <img src="assets/images/hero-athlete.svg" alt="Illustration of an athlete in motion" width="620" height="430" fetchpriority="high">
+        </div>
+      </section>
+      <section class="section-block" aria-labelledby="categories-title">
+        <div class="section-heading">
+          <div><h2 class="section-title" id="categories-title">Shop by category</h2><p>Start with the activity you love.</p></div>
+          <a class="pf-btn pf-btn--secondary pf-btn--small" href="products.html">View all products</a>
+        </div>
+        <div class="pf-category-grid">
+          <a class="pf-category-card" href="products.html?category=gym">
+            <span class="pf-category-icon" aria-hidden="true">GYM</span>
+            <span><strong>Gym &amp; Strength</strong><small>Dumbbells, bands and training gear</small></span><span class="pf-category-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="pf-category-card" href="products.html?category=football">
+            <span class="pf-category-icon" aria-hidden="true">BALL</span>
+            <span><strong>Football &amp; Team Sports</strong><small>Balls and match-day essentials</small></span><span class="pf-category-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="pf-category-card" href="products.html?category=running">
+            <span class="pf-category-icon" aria-hidden="true">RUN</span>
+            <span><strong>Running &amp; Activewear</strong><small>Bottles, bags and active essentials</small></span><span class="pf-category-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+      <section class="section-block" aria-labelledby="featured-title">
+        <div class="section-heading">
+          <div><h2 class="section-title" id="featured-title">Featured essentials</h2><p>Popular picks to get your routine moving.</p></div>
+          <a class="pf-btn pf-btn--secondary pf-btn--small" href="products.html">Browse the catalogue</a>
+        </div>
+        <div class="pf-product-grid" aria-label="Featured products">
+          <pf-product-card product-id="dumbbells"></pf-product-card>
+          <pf-product-card product-id="bands"></pf-product-card>
+          <pf-product-card product-id="football"></pf-product-card>
+          <pf-product-card product-id="bottle"></pf-product-card>
+        </div>
+      </section>
+      <section class="section-block">
+        <pf-alert variant="info" title="A focused sports and fitness store" message="PeakFit brings beginner-friendly gym, home-workout, football and running essentials together in one easy-to-navigate catalogue."></pf-alert>
+      </section>
+    </div>
+  </main>
+  <pf-site-footer></pf-site-footer>
+  <pf-toast class="pf-toast"></pf-toast>
+</body>
+</html>

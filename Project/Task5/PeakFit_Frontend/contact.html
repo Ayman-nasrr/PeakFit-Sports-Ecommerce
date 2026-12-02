@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14283D">
+  <meta name="description" content="Contact PeakFit Sports with a product or shopping question.">
+  <title>Contact PeakFit Sports</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/contact.js"></script>
+</head>
+<body data-page="contact">
+  <a class="visually-hidden" href="#main-content">Skip to content</a>
+  <pf-site-header></pf-site-header>
+  <main class="page-main" id="main-content">
+    <div class="container">
+      <pf-breadcrumb items="Home|Contact"></pf-breadcrumb>
+      <header>
+        <span class="eyebrow">We are here to help</span>
+        <h1 class="page-title">Contact PeakFit</h1>
+        <p class="lead">Have a question about a product or the store? Use the form layout below to tell us what you need.</p>
+      </header>
+      <section class="pf-contact-layout" aria-label="Contact details and message form">
+        <aside class="pf-contact-info">
+          <h2>Let's talk about your next session.</h2>
+          <p>For product guidance, catalogue questions or general enquiries, send a message using the contact form.</p>
+          <p><strong>Store:</strong><br>PeakFit Sports — Online Store, Egypt</p>
+          <p><strong>What to include:</strong><br>Product name, your question and the best way to follow up.</p>
+          <p class="pf-help pf-dark-help">This is a front-end page preview. A real support inbox and message delivery will be configured in later stages.</p>
+        </aside>
+        <form class="pf-contact-form" data-contact-form>
+          <pf-alert variant="info" title="Contact form preview" message="The layout and reusable form fields are part of Section 5. Message delivery is not connected yet."></pf-alert>
+          <div class="pf-form-row">
+            <div class="pf-form-field"><label for="contact-name">Full name</label><input class="pf-input" id="contact-name" name="name" type="text" placeholder="Your name" required></div>
+            <div class="pf-form-field"><label for="contact-email">Email address</label><input class="pf-input" id="contact-email" name="email" type="email" placeholder="name@example.com" required></div>
+          </div>
+          <div class="pf-form-field"><label for="contact-topic">Topic</label><select class="pf-select" id="contact-topic" name="topic"><option>Product question</option><option>Order enquiry</option><option>General question</option></select></div>
+          <div class="pf-form-field"><label for="contact-message">Message</label><textarea class="pf-textarea" id="contact-message" name="message" placeholder="How can we help?" required></textarea></div>
+          <div><button class="pf-btn pf-btn--primary" type="submit">Send message <span aria-hidden="true">→</span></button></div>
+        </form>
+      </section>
+    </div>
+  </main>
+  <pf-site-footer></pf-site-footer>
+  <pf-toast class="pf-toast"></pf-toast>
+</body>
+</html>

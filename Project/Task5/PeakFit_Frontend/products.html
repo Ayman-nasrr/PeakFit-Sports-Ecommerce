@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14283D">
+  <meta name="description" content="Browse gym, football, running and fitness products at PeakFit Sports.">
+  <title>Shop Sports &amp; Fitness Gear | PeakFit Sports</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/product-listing.js"></script>
+</head>
+<body data-page="shop">
+  <a class="visually-hidden" href="#main-content">Skip to content</a>
+  <pf-site-header></pf-site-header>
+  <main class="page-main" id="main-content">
+    <div class="container">
+      <pf-breadcrumb items="Home|Shop"></pf-breadcrumb>
+      <header class="pf-listing-heading">
+        <div>
+          <span class="eyebrow">The PeakFit catalogue</span>
+          <h1 class="page-title" data-listing-title>Sports &amp; fitness gear</h1>
+          <p class="lead" data-listing-intro>Browse the essentials that support your training routine.</p>
+        </div>
+        <span class="muted pf-nowrap pf-caption-copy">Curated for everyday training</span>
+      </header>
+      <div class="pf-listing-layout">
+        <aside class="pf-filter-panel" aria-label="Catalogue filters preview">
+          <h2 class="pf-filter-title">FILTER PRODUCTS</h2>
+          <div class="pf-filter-content">
+            <section class="pf-filter-group">
+              <h3 class="pf-filter-title">CATEGORY</h3>
+              <label class="pf-filter-option"><input type="checkbox" disabled> Gym &amp; Strength</label>
+              <label class="pf-filter-option"><input type="checkbox" disabled> Football &amp; Team Sports</label>
+              <label class="pf-filter-option"><input type="checkbox" disabled> Running &amp; Activewear</label>
+            </section>
+            <section class="pf-filter-group">
+              <h3 class="pf-filter-title">PRICE RANGE</h3>
+              <div class="pf-form-row">
+                <label class="visually-hidden" for="min-price">Minimum price</label>
+                <input class="pf-input pf-price-preview" id="min-price" value="EGP 0" disabled>
+                <label class="visually-hidden" for="max-price">Maximum price</label>
+                <input class="pf-input pf-price-preview" id="max-price" value="EGP 5,000" disabled>
+              </div>
+            </section>
+            <section class="pf-filter-group">
+              <h3 class="pf-filter-title">AVAILABILITY</h3>
+              <label class="pf-filter-option"><input type="checkbox" disabled> In stock only</label>
+            </section>
+          </div>
+          <p class="pf-help">Search, filters and sorting are implemented in Section 6.</p>
+        </aside>
+        <section aria-label="Product results">
+          <div class="pf-listing-controls">
+            <span class="pf-result-count">8 products found</span>
+            <label class="visually-hidden" for="sort-products">Sort products</label>
+            <select class="pf-select pf-sort-preview" id="sort-products" disabled><option>Sort by: Recommended</option></select>
+          </div>
+          <div class="pf-listing-grid">
+            <pf-product-card product-id="dumbbells"></pf-product-card>
+            <pf-product-card product-id="bands"></pf-product-card>
+            <pf-product-card product-id="gloves"></pf-product-card>
+            <pf-product-card product-id="football"></pf-product-card>
+            <pf-product-card product-id="cones"></pf-product-card>
+            <pf-product-card product-id="bottle"></pf-product-card>
+            <pf-product-card product-id="bag"></pf-product-card>
+            <pf-product-card product-id="rope"></pf-product-card>
+          </div>
+          <nav class="pf-pagination" aria-label="Pagination design preview">
+            <span class="pf-page-number" aria-disabled="true">‹</span>
+            <span class="pf-page-number" aria-current="page">1</span>
+            <span class="pf-page-number" aria-disabled="true">2</span>
+            <span class="pf-page-number" aria-disabled="true">3</span>
+            <span class="pf-page-number" aria-disabled="true">›</span>
+          </nav>
+        </section>
+      </div>
+    </div>
+  </main>
+  <pf-site-footer></pf-site-footer>
+  <pf-toast class="pf-toast"></pf-toast>
+</body>
+</html>

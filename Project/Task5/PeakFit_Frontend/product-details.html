@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14283D">
+  <meta name="description" content="View product images, specifications, price, stock and customer review information at PeakFit Sports.">
+  <title>Product Details | PeakFit Sports</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/product-details.js"></script>
+</head>
+<body data-page="shop">
+  <a class="visually-hidden" href="#main-content">Skip to content</a>
+  <pf-site-header></pf-site-header>
+  <main class="page-main" id="main-content">
+    <div class="container">
+      <pf-breadcrumb items="Home|Shop|Product details"></pf-breadcrumb>
+      <section class="pf-product-layout" aria-labelledby="product-title">
+        <div>
+          <div class="pf-gallery-main">
+            <img data-gallery-main src="assets/images/product-dumbbells.svg" alt="Adjustable dumbbell set with navy weights and blue handle" width="300" height="220">
+          </div>
+          <div class="pf-gallery-thumbs" aria-label="Product image gallery">
+            <button class="pf-gallery-thumb is-active" type="button" aria-label="Show product image 1"><img data-gallery-thumb src="assets/images/product-dumbbells.svg" alt=""></button>
+            <button class="pf-gallery-thumb" type="button" aria-label="Show product image 2"><img data-gallery-thumb src="assets/images/product-dumbbells.svg" alt=""></button>
+            <button class="pf-gallery-thumb" type="button" aria-label="Show product image 3"><img data-gallery-thumb src="assets/images/product-dumbbells.svg" alt=""></button>
+            <button class="pf-gallery-thumb" type="button" aria-label="Show product image 4"><img data-gallery-thumb src="assets/images/product-dumbbells.svg" alt=""></button>
+          </div>
+        </div>
+        <div class="pf-product-summary">
+          <span class="eyebrow" data-product-category>Gym &amp; Strength</span>
+          <h1 class="pf-detail-title" id="product-title" data-product-name>Adjustable Dumbbells Set</h1>
+          <p class="pf-detail-rating" data-product-rating>★ 4.8 <span>(18 customer ratings)</span></p>
+          <div class="pf-detail-price" data-product-price>EGP 1,850</div>
+          <p class="pf-detail-stock">● <span data-product-stock>12 units available</span></p>
+          <p class="pf-detail-description" data-product-description>A space-saving strength-training set designed for home workouts.</p>
+          <p class="pf-help" data-product-sku>SKU: PF-DB-001</p>
+          <div class="pf-option-group">
+            <label class="pf-option-label" for="product-variant">PRODUCT OPTION</label>
+            <select class="pf-select pf-variant-select" id="product-variant" data-product-variants></select>
+          </div>
+          <div class="pf-option-group">
+            <label class="pf-option-label" for="product-quantity">QUANTITY</label>
+            <input class="pf-input pf-quantity-preview" id="product-quantity" type="number" min="1" value="1" max="12">
+          </div>
+          <div class="pf-product-actions">
+            <button class="pf-btn pf-btn--primary" type="button" data-add-to-cart-preview>Add to cart <span aria-hidden="true">→</span></button>
+            <a class="pf-btn pf-btn--secondary" href="products.html">Continue shopping</a>
+          </div>
+          <pf-alert variant="info" title="Section 5 page preview" message="Cart and purchase actions will be connected in later project sections."></pf-alert>
+        </div>
+      </section>
+      <section class="pf-reviews" aria-labelledby="reviews-title">
+        <div class="section-heading">
+          <div><h2 class="section-title" id="reviews-title">Customer reviews</h2><p>Review summary area shown in the approved product-page design.</p></div>
+          <strong class="pf-detail-rating">★ 4.8 <span>based on 18 ratings</span></strong>
+        </div>
+        <div class="pf-review-card">
+          <h3>Sample review preview</h3>
+          <p>This area will display verified customer reviews. Review submission and buyer eligibility checks are implemented in the Cart &amp; Orders stage.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <pf-site-footer></pf-site-footer>
+  <pf-toast class="pf-toast"></pf-toast>
+</body>
+</html>
