@@ -4,6 +4,6 @@ import './components/breadcrumb.js';
 import './components/product-card.js';
 import './components/alert.js';
 import './components/toast.js';
+import './cart/cart-ui.js';
 
-// Section 6 adds catalogue interactivity and product-details interactions.
-// The D4 Mini Cart will subscribe to the pf:add-to-cart event emitted by D2.
+// Section 6 D4: the mini-cart subscribes to D2's pf:add-to-cart event.

@@ -14,53 +14,49 @@ permissions:
 
 jobs:
   frontend-checks:
-    name: D1–D3 browser checks and D4 responsive evidence
+    name: D1–D4 browser checks and responsive evidence
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: Project/Task5/PeakFit_Frontend/evidence/requirements-evidence.txt
-
       - name: Install browser test dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r Project/Task5/PeakFit_Frontend/evidence/requirements-evidence.txt
-
       - name: Install Chromium
         run: python -m playwright install --with-deps chromium
-
       - name: Run Section 6 D1 catalogue functional tests
         run: |
           cd Project/Task5/PeakFit_Frontend/evidence
           python test_d1_catalogue.py
-
       - name: Run Section 6 D2 product details interaction tests
         run: |
           cd Project/Task5/PeakFit_Frontend/evidence
           python test_d2_product_details.py
-
       - name: Run Section 6 D3 forms and validation tests
         run: |
           cd Project/Task5/PeakFit_Frontend/evidence
           python test_d3_forms.py
-
-      - name: Capture D4 responsive screenshots and create PDF
+      - name: Run Section 6 D4 mini-cart and localStorage tests
+        run: |
+          cd Project/Task5/PeakFit_Frontend/evidence
+          python test_d4_mini_cart.py
+      - name: Capture responsive screenshots and create PDF
         run: |
           cd Project/Task5/PeakFit_Frontend/evidence
           python capture_responsive.py
-
-      - name: Upload D4 evidence and current source snapshot
+      - name: Upload current source and evidence snapshot
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: PeakFit-Frontend-Section6-Evidence
+          name: PeakFit-Section6-Frontend-Evidence
           path: |
             README.md
             .gitignore

@@ -116,10 +116,10 @@ function addToCartPreview() {
   const item = {
     productId: product.id, productName: product.name,
     unitPrice: Number(product.price), quantity, variant,
-    image: product.image, sku: product.sku
+    image: product.image, sku: product.sku, availableStock: Number(product.stock)
   };
 
-  // D4 Mini Cart will subscribe to this event and persist the cart in localStorage.
+  // The D4 mini-cart subscribes to this event and persists the cart in localStorage.
   window.dispatchEvent(new CustomEvent("pf:add-to-cart", { detail: item }));
   const message = quantity + " × " + product.name +
     (variant ? " (" + variant + ")" : "") + " added to your cart preview.";
