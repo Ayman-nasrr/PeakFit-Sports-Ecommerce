@@ -169,4 +169,5 @@ async function loadProductDetails({ announceSuccess = false } = {}) {
 }
 
 ui.retry.addEventListener("click", () => loadProductDetails({ announceSuccess: true }));
+ui.addButton.addEventListener("click", addToCartPreview);
 loadProductDetails();
