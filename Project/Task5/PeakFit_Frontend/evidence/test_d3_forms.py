@@ -66,7 +66,7 @@ def main() -> int:
             page.goto(base + "/login.html", wait_until="networkidle")
             page.locator("#login-email").fill("not-an-email")
             page.locator("[data-login-form] button[type=submit]").click()
-            assert "valid email" in page.locator('[data-error-for="email"]').inner_text()
+            assert "email address used" in page.locator('[data-error-for="email"]').inner_text()
             assert "Enter your password" in page.locator('[data-error-for="password"]').inner_text()
 
             page.locator("#login-email").fill("ayman@example.com")
