@@ -20,59 +20,86 @@
       <header class="pf-listing-heading">
         <div>
           <span class="eyebrow">The PeakFit catalogue</span>
-          <h1 class="page-title" data-listing-title>Sports &amp; fitness gear</h1>
-          <p class="lead" data-listing-intro>Browse the essentials that support your training routine.</p>
+          <h1 class="page-title">Sports &amp; fitness gear</h1>
+          <p class="lead">Browse the essentials that support your training routine.</p>
         </div>
         <span class="muted pf-nowrap pf-caption-copy">Curated for everyday training</span>
       </header>
       <div class="pf-listing-layout">
-        <aside class="pf-filter-panel" aria-label="Catalogue filters preview">
-          <h2 class="pf-filter-title">FILTER PRODUCTS</h2>
+        <aside class="pf-filter-panel" aria-label="Product filters">
+          <div class="pf-filter-heading-row">
+            <h2 class="pf-filter-title">FILTER PRODUCTS</h2>
+            <button class="pf-text-button" type="button" data-clear-filters>Clear all</button>
+          </div>
           <div class="pf-filter-content">
-            <section class="pf-filter-group">
-              <h3 class="pf-filter-title">CATEGORY</h3>
-              <label class="pf-filter-option"><input type="checkbox" disabled> Gym &amp; Strength</label>
-              <label class="pf-filter-option"><input type="checkbox" disabled> Football &amp; Team Sports</label>
-              <label class="pf-filter-option"><input type="checkbox" disabled> Running &amp; Activewear</label>
-            </section>
-            <section class="pf-filter-group">
-              <h3 class="pf-filter-title">PRICE RANGE</h3>
-              <div class="pf-form-row">
-                <label class="visually-hidden" for="min-price">Minimum price</label>
-                <input class="pf-input pf-price-preview" id="min-price" value="EGP 0" disabled>
-                <label class="visually-hidden" for="max-price">Maximum price</label>
-                <input class="pf-input pf-price-preview" id="max-price" value="EGP 5,000" disabled>
+            <fieldset class="pf-filter-group">
+              <legend class="pf-filter-title">CATEGORY</legend>
+              <label class="pf-filter-option"><input type="checkbox" value="Gym &amp; Strength" data-filter-category> Gym &amp; Strength</label>
+              <label class="pf-filter-option"><input type="checkbox" value="Football &amp; Team Sports" data-filter-category> Football &amp; Team Sports</label>
+              <label class="pf-filter-option"><input type="checkbox" value="Running &amp; Activewear" data-filter-category> Running &amp; Activewear</label>
+            </fieldset>
+            <fieldset class="pf-filter-group">
+              <legend class="pf-filter-title">PRICE RANGE (EGP)</legend>
+              <div class="pf-price-fields">
+                <div class="pf-price-field">
+                  <label for="min-price">Min</label>
+                  <input class="pf-input" id="min-price" type="number" min="0" max="5000" step="10" placeholder="0">
+                </div>
+                <span class="pf-price-dash" aria-hidden="true">—</span>
+                <div class="pf-price-field">
+                  <label for="max-price">Max</label>
+                  <input class="pf-input" id="max-price" type="number" min="0" max="5000" step="10" placeholder="5000">
+                </div>
               </div>
-            </section>
-            <section class="pf-filter-group">
-              <h3 class="pf-filter-title">AVAILABILITY</h3>
-              <label class="pf-filter-option"><input type="checkbox" disabled> In stock only</label>
-            </section>
+            </fieldset>
+            <fieldset class="pf-filter-group">
+              <legend class="pf-filter-title">CUSTOMER RATING</legend>
+              <label class="visually-hidden" for="min-rating">Minimum customer rating</label>
+              <select class="pf-select" id="min-rating">
+                <option value="0">All ratings</option>
+                <option value="3.5">3.5 stars &amp; up</option>
+                <option value="4">4 stars &amp; up</option>
+                <option value="4.5">4.5 stars &amp; up</option>
+              </select>
+            </fieldset>
           </div>
-          <p class="pf-help">Search, filters and sorting are implemented in Section 6.</p>
+          <p class="pf-help">Filters work together. Results update without reloading the page.</p>
         </aside>
-        <section aria-label="Product results">
+        <section class="pf-results-section" aria-label="Product results">
           <div class="pf-listing-controls">
-            <span class="pf-result-count">8 products found</span>
-            <label class="visually-hidden" for="sort-products">Sort products</label>
-            <select class="pf-select pf-sort-preview" id="sort-products" disabled><option>Sort by: Recommended</option></select>
+            <span class="pf-result-count" data-result-count aria-live="polite">Loading products...</span>
+            <div class="pf-sort-control">
+              <label for="sort-products">Sort by</label>
+              <select class="pf-select pf-sort-preview" id="sort-products">
+                <option value="recommended">Recommended</option>
+                <option value="price-low">Price: low to high</option>
+                <option value="price-high">Price: high to low</option>
+                <option value="newest">Newest first</option>
+              </select>
+            </div>
           </div>
-          <div class="pf-listing-grid">
-            <pf-product-card product-id="dumbbells"></pf-product-card>
-            <pf-product-card product-id="bands"></pf-product-card>
-            <pf-product-card product-id="gloves"></pf-product-card>
-            <pf-product-card product-id="football"></pf-product-card>
-            <pf-product-card product-id="cones"></pf-product-card>
-            <pf-product-card product-id="bottle"></pf-product-card>
-            <pf-product-card product-id="bag"></pf-product-card>
-            <pf-product-card product-id="rope"></pf-product-card>
+          <div class="pf-state-panel pf-state-panel--loading" data-loading-state role="status">
+            <span class="pf-spinner" aria-hidden="true"></span>
+            <strong>Loading products</strong>
+            <span>Please wait while we load the catalogue.</span>
           </div>
-          <nav class="pf-pagination" aria-label="Pagination design preview">
-            <span class="pf-page-number" aria-disabled="true">‹</span>
-            <span class="pf-page-number" aria-current="page">1</span>
-            <span class="pf-page-number" aria-disabled="true">2</span>
-            <span class="pf-page-number" aria-disabled="true">3</span>
-            <span class="pf-page-number" aria-disabled="true">›</span>
+          <div class="pf-listing-grid" data-product-grid aria-live="polite" aria-busy="true" hidden></div>
+          <div class="pf-state-panel pf-state-panel--empty" data-empty-state hidden>
+            <span class="pf-state-icon" aria-hidden="true">⌕</span>
+            <h2>No products found</h2>
+            <p>Try another product name or adjust your category, price or rating filters.</p>
+            <button class="pf-btn pf-btn--secondary" type="button" data-clear-filters>Clear filters</button>
+          </div>
+          <div class="pf-state-panel pf-state-panel--error" data-error-state role="alert" hidden>
+            <span class="pf-state-icon" aria-hidden="true">!</span>
+            <h2>We could not load the catalogue</h2>
+            <p>Please check your connection and try again.</p>
+            <button class="pf-btn pf-btn--primary" type="button" data-retry>Try again</button>
+          </div>
+          <nav class="pf-pagination" data-pagination aria-label="Product pages" hidden>
+            <button class="pf-page-number" type="button" data-page-previous aria-label="Previous page">‹</button>
+            <span class="pf-page-info" data-page-info aria-live="polite">Page 1 of 1</span>
+            <button class="pf-page-number" type="button" data-page-next aria-label="Next page">›</button>
           </nav>
         </section>
       </div>

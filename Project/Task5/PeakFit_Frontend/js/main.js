@@ -5,5 +5,5 @@ import './components/product-card.js';
 import './components/alert.js';
 import './components/toast.js';
 
-// Section 5 keeps search, filters and purchase logic presentational by design.
-// Their functional implementation is scheduled for Section 6 / Section 9.
+// Section 6 adds catalogue interactivity and product-details interactions.
+// The D4 Mini Cart will subscribe to the pf:add-to-cart event emitted by D2.
