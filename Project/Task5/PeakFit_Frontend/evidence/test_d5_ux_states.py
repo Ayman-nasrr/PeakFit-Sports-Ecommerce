@@ -25,6 +25,8 @@ def main() -> int:
 
             # Listing: show loading while the request is pending, then render ready state.
             page = browser.new_page(viewport={"width":1440,"height":1000})
+            page.set_default_timeout(8000)
+            page.set_default_navigation_timeout(12000)
             page.on("pageerror", lambda error: errors.append(str(error)))
             async def delay_catalogue(route):
                 await asyncio.sleep(0.45)
@@ -38,6 +40,7 @@ def main() -> int:
             assert page.locator("[data-product-grid]").is_visible()
             assert page.locator("pf-product-card[aria-busy='true']").count()==0
             page.unroute("**/assets/data/products.json")
+            print("D5 checkpoint: catalogue loading state passed", flush=True)
 
             # Empty result and recovery after clearing filters.
             page.locator("#header-search").fill("no-such-product")
@@ -46,9 +49,12 @@ def main() -> int:
             assert "No products found" in page.locator("[data-empty-state]").inner_text()
             page.locator("[data-empty-state] [data-clear-filters]").click()
             page.wait_for_function("()=>document.querySelector('[data-result-count]')?.textContent.trim()==='8 products found'")
+            print("D5 checkpoint: empty-result recovery passed", flush=True)
 
             # Initial network failure exposes a retry action; retry succeeds on a new request.
             retry_page = browser.new_page(viewport={"width":1440,"height":1000})
+            retry_page.set_default_timeout(8000)
+            retry_page.set_default_navigation_timeout(12000)
             retry_page.on("pageerror", lambda error: errors.append(str(error)))
             attempts = {"count":0}
             async def fail_once(route):
@@ -68,9 +74,12 @@ def main() -> int:
             retry_page.wait_for_function("()=>document.querySelector('[data-result-count]')?.textContent.trim()==='8 products found'")
             assert retry_page.locator("pf-toast").get_attribute("data-type")=="success"
             assert attempts["count"] >= 2
+            print("D5 checkpoint: catalogue retry passed", flush=True)
 
             # Product details has loading and a retryable error panel.
             detail_page = browser.new_page(viewport={"width":1440,"height":1000})
+            detail_page.set_default_timeout(8000)
+            detail_page.set_default_navigation_timeout(12000)
             detail_page.on("pageerror", lambda error: errors.append(str(error)))
             detail_attempts = {"count":0}
             async def detail_fail_once(route):
@@ -93,9 +102,12 @@ def main() -> int:
             assert detail_page.locator(".pf-product-layout").is_visible()
             assert detail_page.locator("pf-toast").get_attribute("data-type")=="success"
             assert detail_attempts["count"] >= 2
+            print("D5 checkpoint: product-details retry passed", flush=True)
 
             # Product cards expose skeleton loading and a retryable error card for missing IDs.
             home = browser.new_page(viewport={"width":1440,"height":1000})
+            home.set_default_timeout(8000)
+            home.set_default_navigation_timeout(12000)
             home.on("pageerror", lambda error: errors.append(str(error)))
             async def delay_home_catalogue(route):
                 await asyncio.sleep(0.5)
@@ -118,6 +130,7 @@ def main() -> int:
             assert home.locator("[data-card-error]").get_attribute("role")=="alert"
             home.locator("[data-card-retry]").click()
             home.wait_for_selector("[data-card-error]")
+            print("D5 checkpoint: product-card loading and error passed", flush=True)
 
             # Alert uses text-safe rendering and appropriate live-region roles.
             info_alert = detail_page.locator("pf-alert .pf-alert").first
@@ -134,6 +147,7 @@ def main() -> int:
             dynamic_alert = detail_page.locator("pf-alert .pf-alert--error").last
             assert dynamic_alert.get_attribute("role")=="alert"
             assert "<img" in dynamic_alert.inner_text()
+            print("D5 checkpoint: alert semantics and text safety passed", flush=True)
 
             # Toast close button dismisses a fresh, persistent test notification.
             detail_page.evaluate("""() => window.dispatchEvent(new CustomEvent('pf:toast', {
@@ -147,10 +161,13 @@ def main() -> int:
 
             # Listing UX states fit a phone viewport.
             mobile = browser.new_page(viewport={"width":390,"height":844})
+            mobile.set_default_timeout(8000)
+            mobile.set_default_navigation_timeout(12000)
             mobile.goto(base+"/products.html",wait_until="networkidle")
             dims = mobile.evaluate("()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth})")
             assert dims["scroll"] <= dims["width"] + 1, dims
             mobile.close()
+            print("D5 checkpoint: toast dismiss and mobile layout passed", flush=True)
 
             browser.close()
         if errors:
