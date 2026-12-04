@@ -123,7 +123,7 @@ def pdf_report(stage,after,out,before_dir=None):
   pdf.setFont("Helvetica",8)
   outcome_lines=[
    "All four audited page/device profiles reached Lighthouse Performance 100.",
-   "Mobile LCP improved by about 45-47% on the audited routes; desktop Home improved by about 60%.",
+   "Mobile LCP improved by about 35-47% on the audited routes; desktop Home improved by about 60%.",
    "Product Details mobile CLS fell from 0.184 to 0.022 (about an 88% reduction).",
    "Transferred page weight fell by about 37-40% on the four matched profiles.",
    "The Product Details LCP image is now discoverable in the initial document and marked fetchpriority=high.",
