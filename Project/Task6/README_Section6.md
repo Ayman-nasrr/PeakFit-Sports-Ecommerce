@@ -60,12 +60,12 @@ Lighthouse 13.7.0 was run before and after on the same four URL/device profiles.
 
 | Page / Device | Performance Before | Performance After | LCP Before | LCP After | CLS Before | CLS After | Transfer Before | Transfer After |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Home / Mobile | 99 | 100 | 1.7 s | 1.1 s | 0.005 | 0 | 117 KiB | 70 KiB |
+| Home / Mobile | 99 | 100 | 1.7 s | 1.2 s | 0.005 | 0 | 117 KiB | 70 KiB |
 | Home / Desktop | 100 | 100 | 0.5 s | 0.2 s | 0.001 | 0 | 117 KiB | 70 KiB |
-| Product Listing / Mobile | 99 | 100 | 1.7 s | 0.9 s | 0 | 0 | 125 KiB | 78 KiB |
+| Product Listing / Mobile | 99 | 100 | 1.7 s | 0.9 s | 0 | 0.022 | 125 KiB | 78 KiB |
 | Product Details / Mobile | 89 | 100 | 2.2 s | 1.2 s | 0.184 | 0.022 | 123 KiB | 77 KiB |
 
-All four audited profiles reached Performance 100. Product Details mobile improved by 11 Lighthouse points; its LCP improved by about 45%, CLS decreased by about 88%, and transferred bytes decreased by about 37%. Home mobile LCP improved by about 35%, Product Listing mobile by about 47%, and desktop Home by about 60%. Total Blocking Time remained 0 ms in all four profiles. Accessibility scores were unchanged between the matched before/after audits.
+All four audited profiles reached Performance 100. Product Details mobile improved by 11 Lighthouse points; its LCP improved by about 45%, CLS decreased by about 88%, and transferred bytes decreased by about 37%. Home mobile LCP improved by about 29%, Product Listing mobile by about 47%, and desktop Home by about 60%. Total Blocking Time remained 0 ms in all four profiles. Accessibility scores were unchanged between the matched before/after audits.
 
 ### Implemented improvements
 1. Removed the remote Google Fonts CSS import and adopted a system-first font stack.
@@ -75,8 +75,8 @@ All four audited profiles reached Performance 100. Product Details mobile improv
 5. Reserved custom-element header height before JavaScript attaches, preventing a main-content layout shift.
 
 ### Evidence and demo
-- [D6 Lighthouse comparison workflow](https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce/actions/runs/47429949084)
-- [D1–D5 browser and responsive verification](https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce/actions/runs/47430061825)
+- [D6 Lighthouse comparison workflow](https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce/actions/runs/47430849834)
+- [D1–D5 browser and responsive verification](https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce/actions/runs/47430849936)
 - The D6 artifact contains Lighthouse JSON reports, Markdown summary, four matched before/after screenshot pairs and the final PDF report.
 - Local demo: from `Project/Task5/PeakFit_Frontend`, run `python -m http.server 5500` and open `http://localhost:5500`.
 

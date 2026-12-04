@@ -32,10 +32,10 @@ Official section title: Front-End II: Interactivity, Validation & Performance.
 - D6: Lighthouse before/after evidence, five measured performance improvements, comparison PDF and documented local demo.
 
 **Latest D1–D5 automated verification:**  
-https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce/actions/runs/47430061825
+https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce/actions/runs/47430849936
 
 **Latest D6 Lighthouse comparison:**  
-https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce/actions/runs/47429949084
+https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce/actions/runs/47430849834
 
 D6 results: all four Lighthouse Performance profiles reached 100; Product Details mobile LCP improved from 2.2s to 1.2s and CLS from 0.184 to 0.022. The local demo runs at http://localhost:5500.
 

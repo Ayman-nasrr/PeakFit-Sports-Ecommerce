@@ -18,12 +18,12 @@
 
 | Page / Device | Performance Before | Performance After | LCP Before | LCP After | CLS Before | CLS After | Transfer Before | Transfer After |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Home / Mobile | 99 | 100 | 1.7 s | 1.1 s | 0.005 | 0 | 117 KiB | 70 KiB |
+| Home / Mobile | 99 | 100 | 1.7 s | 1.2 s | 0.005 | 0 | 117 KiB | 70 KiB |
 | Home / Desktop | 100 | 100 | 0.5 s | 0.2 s | 0.001 | 0 | 117 KiB | 70 KiB |
-| Product Listing / Mobile | 99 | 100 | 1.7 s | 0.9 s | 0 | 0 | 125 KiB | 78 KiB |
+| Product Listing / Mobile | 99 | 100 | 1.7 s | 0.9 s | 0 | 0.022 | 125 KiB | 78 KiB |
 | Product Details / Mobile | 89 | 100 | 2.2 s | 1.2 s | 0.184 | 0.022 | 123 KiB | 77 KiB |
 
-All four profiles reached Performance 100. Product Details mobile gained 11 Performance points; LCP improved by about 45%, CLS fell by about 88%, and transferred bytes fell by about 37%. Home mobile LCP improved by about 35%, Product Listing mobile by about 47%, and Home desktop by about 60%. TBT remained 0 ms in all four matched audits. Accessibility scores were unchanged.
+All four profiles reached Performance 100. Product Details mobile gained 11 Performance points; LCP improved by about 45%, CLS fell by about 88%, and transferred bytes fell by about 37%. Home mobile LCP improved by about 29%, Product Listing mobile by about 47%, and Home desktop by about 60%. TBT remained 0 ms in all four matched audits. Accessibility scores were unchanged.
 
 ## Implemented performance improvements
 
@@ -36,7 +36,7 @@ All four profiles reached Performance 100. Product Details mobile gained 11 Perf
 ## Evidence files
 
 D6 Lighthouse comparison workflow:
-https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce/actions/runs/47429949084
+https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce/actions/runs/47430849834
 
 The `PeakFit-D6-Performance-Comparison` workflow artifact contains:
 - Four raw Lighthouse JSON reports for the after run.
