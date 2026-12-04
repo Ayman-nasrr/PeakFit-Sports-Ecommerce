@@ -89,6 +89,7 @@
 }
 @media (max-width:420px) {
   .pf-cart-trigger { gap:5px; font-size:10px; }
-  .pf-cart-header-subtotal { display:none; }
+  .pf-cart-label { display:none; }
+  .pf-cart-header-subtotal { display:inline; font-size:9px; }
   .pf-mini-cart-panel { right:-48px; width:calc(100vw - 28px); }
 }

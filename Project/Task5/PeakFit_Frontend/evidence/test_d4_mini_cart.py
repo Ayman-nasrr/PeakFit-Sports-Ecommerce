@@ -99,6 +99,16 @@ def main() -> int:
             wait_count(page,"2")
             page2.wait_for_function("()=>document.querySelector('[data-cart-count]')?.textContent==='2'")
             assert page2.locator("[data-cart-header-subtotal]").inner_text()=="EGP 700"
+
+            # Header count and subtotal remain visible on mobile without horizontal overflow.
+            mobile = context.new_page()
+            mobile.set_viewport_size({"width":390,"height":844})
+            mobile.goto(base+"/index.html",wait_until="networkidle")
+            assert mobile.locator("[data-cart-count]").is_visible()
+            assert mobile.locator("[data-cart-header-subtotal]").is_visible()
+            dimensions = mobile.evaluate("() => ({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth})")
+            assert dimensions["scroll"] <= dimensions["width"] + 1, dimensions
+            mobile.close()
             browser.close()
         if errors: raise AssertionError("Uncaught JavaScript errors: "+" | ".join(errors))
     finally:
