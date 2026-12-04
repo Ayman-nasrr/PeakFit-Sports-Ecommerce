@@ -25,3 +25,9 @@
 .pf-footer-links a:hover { color: var(--pf-lime); }
 .pf-footer-links .is-planned { color: #A9B7C7; cursor: default; }
 .pf-footer-copy { color: var(--pf-lime); font-size: 10px; font-weight: 700; white-space: nowrap; }
+
+/* Reserve custom-element header height before its JavaScript content is attached. */
+pf-site-header { min-height:159px; }
+@media (max-width:760px) {
+  pf-site-header { min-height:95px; }
+}

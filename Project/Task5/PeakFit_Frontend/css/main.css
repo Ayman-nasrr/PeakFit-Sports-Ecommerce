@@ -1,4 +1,4 @@
-/* Generated CSS bundle. Sources: tokens, base, layout, components, pages, responsive, section6. Run scripts/build_css_bundle.py after changing source CSS. */
+/* Generated bundle. Edit modular source files, then run scripts/build_css_bundle.py. */
 /* ---- tokens.css ---- */
 /* PeakFit Sports | D4 Style Guide tokens. Keep these values as the UI source of truth. */
 :root {
@@ -90,6 +90,12 @@ pf-site-header, pf-site-footer, pf-breadcrumb, pf-product-card, pf-alert, pf-toa
 .pf-footer-links a:hover { color: var(--pf-lime); }
 .pf-footer-links .is-planned { color: #A9B7C7; cursor: default; }
 .pf-footer-copy { color: var(--pf-lime); font-size: 10px; font-weight: 700; white-space: nowrap; }
+
+/* Reserve custom-element header height before its JavaScript content is attached. */
+pf-site-header { min-height:159px; }
+@media (max-width:760px) {
+  pf-site-header { min-height:95px; }
+}
 
 /* ---- components.css ---- */
 .pf-toast-dismiss { position:absolute; top:8px; right:9px; display:grid; width:27px; height:27px; place-items:center; border:0; border-radius:50%; background:#F2F5F8; color:var(--pf-slate); font-size:19px; line-height:1; cursor:pointer; }
