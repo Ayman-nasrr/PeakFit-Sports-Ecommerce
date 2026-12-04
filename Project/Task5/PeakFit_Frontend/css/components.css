@@ -4,3 +4,6 @@
 .pf-toast--success { border-color:#CBE8D4; }
 .pf-toast--warning { border-color:#F0D9A8; }
 .pf-toast--error { border-color:#F1C6C6; }
+
+/* Allow the toast's accessible dismiss control to receive input while shown. */
+.pf-toast.is-visible { pointer-events:auto; }

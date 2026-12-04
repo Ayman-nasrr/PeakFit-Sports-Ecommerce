@@ -135,10 +135,15 @@ def main() -> int:
             assert dynamic_alert.get_attribute("role")=="alert"
             assert "<img" in dynamic_alert.inner_text()
 
-            # Toast close button dismisses the current notification.
-            assert detail_page.locator("pf-toast [data-toast-dismiss]").is_visible()
-            detail_page.locator("pf-toast [data-toast-dismiss]").click()
-            assert not detail_page.locator("pf-toast").evaluate("(el)=>el.classList.contains('is-visible')")
+            # Toast close button dismisses a fresh, persistent test notification.
+            detail_page.evaluate("""() => window.dispatchEvent(new CustomEvent('pf:toast', {
+              detail:{title:'D5 dismiss check',message:'Close this message',type:'info',duration:0}
+            }))""")
+            toast = detail_page.locator("pf-toast")
+            assert toast.evaluate("(el)=>getComputedStyle(el).pointerEvents==='auto'")
+            assert toast.locator("[data-toast-dismiss]").is_visible()
+            toast.locator("[data-toast-dismiss]").click()
+            assert not toast.evaluate("(el)=>el.classList.contains('is-visible')")
 
             # Listing UX states fit a phone viewport.
             mobile = browser.new_page(viewport={"width":390,"height":844})
