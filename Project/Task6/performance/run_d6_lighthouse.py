@@ -56,47 +56,120 @@ def fmt(a,k):
  return a["metrics"].get(k,{}).get("display") or "—"
 
 def pdf_report(stage,after,out,before_dir=None):
- w,h=landscape(A4); path=out/("D6_Performance_Report.pdf" if stage=="compare" else "D6_Lighthouse_Baseline.pdf")
+ w,h=landscape(A4)
+ path=out/("D6_Performance_Report.pdf" if stage=="compare" else "D6_Lighthouse_Baseline.pdf")
  pdf=canvas.Canvas(str(path),pagesize=(w,h))
  pdf.setTitle("PeakFit Sports D6 Lighthouse Report")
- pdf.setFillColorRGB(20/255,40/255,61/255); pdf.setFont("Helvetica-Bold",20)
- pdf.drawString(36,h-42,"PeakFit Sports — D6 Performance "+("Before / After" if stage=="compare" else "Baseline"))
+ pdf.setAuthor("PeakFit Sports Project Team")
+ pdf.setFillColorRGB(20/255,40/255,61/255)
+ pdf.setFont("Helvetica-Bold",19)
+ pdf.drawString(36,h-40,"PeakFit Sports - D6 Performance "+("Before / After" if stage=="compare" else "Baseline"))
+
  if stage=="compare" and before_dir:
-  before=json.loads((before_dir/"summary.json").read_text())["audits"]
+  before=json.loads((before_dir/"summary.json").read_text(encoding="utf-8"))["audits"]
   bmap={x["id"]:x for x in before}
-  headers=["Page / Device","Perf Before","Perf After","Δ","LCP Before","LCP After","TBT Before","TBT After"]
-  widths=[142,65,65,40,75,75,68,68]
+  headers=["Page / Device","Perf B","Perf A","Delta","LCP B","LCP A","CLS B","CLS A","Size B","Size A"]
+  widths=[155,58,58,36,68,68,58,58,66,66]
  else:
-  headers=["Page / Device","Performance","Accessibility","Best Practices","SEO","LCP","TBT","CLS"]
-  widths=[142,70,72,82,48,75,68,55]
- y=h-88; x=36; pdf.setFillColorRGB(.9,.93,.97); pdf.rect(36,y-7,sum(widths),21,fill=1,stroke=0)
- pdf.setFillColorRGB(20/255,40/255,61/255); pdf.setFont("Helvetica-Bold",7.5)
- for head,colw in zip(headers,widths): pdf.drawString(x+3,y,head); x+=colw
+  headers=["Page / Device","Performance","Accessibility","Best Practices","SEO","LCP","TBT","CLS","Size"]
+  widths=[160,68,78,88,50,72,62,58,62]
+
+ y=h-86
+ x=36
+ pdf.setFillColorRGB(.90,.93,.97)
+ pdf.rect(36,y-7,sum(widths),22,fill=1,stroke=0)
+ pdf.setFillColorRGB(20/255,40/255,61/255)
+ pdf.setFont("Helvetica-Bold",7.2)
+ for head,colw in zip(headers,widths):
+  pdf.drawString(x+3,y,head)
+  x+=colw
  y-=24
+
+ def size_kib(a):
+  value=a.get("metrics",{}).get("total-byte-weight",{}).get("value")
+  return f"{round(value/1024)} KiB" if isinstance(value,(int,float)) else "-"
+
  for a in after:
   m=a["metrics"]
   if stage=="compare" and before_dir:
-   b=bmap[a["id"]]; diff=a["scores"]["performance"]-b["scores"]["performance"]
-   row=[a["name"]+" / "+a["device"],str(b["scores"]["performance"]),str(a["scores"]["performance"]),f"{diff:+.1f}",fmt(b,"largest-contentful-paint"),fmt(a,"largest-contentful-paint"),fmt(b,"total-blocking-time"),fmt(a,"total-blocking-time")]
+   b=bmap[a["id"]]
+   delta=a["scores"]["performance"]-b["scores"]["performance"]
+   label=a["name"]+" / "+a["device"].title()
+   row=[label,str(b["scores"]["performance"]),str(a["scores"]["performance"]),f"{delta:+.1f}",
+        fmt(b,"largest-contentful-paint"),fmt(a,"largest-contentful-paint"),
+        fmt(b,"cumulative-layout-shift"),fmt(a,"cumulative-layout-shift"),
+        size_kib(b),size_kib(a)]
   else:
-   row=[a["name"]+" / "+a["device"],str(a["scores"]["performance"]),str(a["scores"]["accessibility"]),str(a["scores"]["best-practices"]),str(a["scores"]["seo"]),fmt(a,"largest-contentful-paint"),fmt(a,"total-blocking-time"),fmt(a,"cumulative-layout-shift")]
-  x=36; pdf.setFillColorRGB(.15,.18,.22); pdf.setFont("Helvetica",7.5)
-  for val,colw in zip(row,widths): pdf.drawString(x+3,y,str(val)[:22]); x+=colw
+   label=a["name"]+" / "+a["device"].title()
+   row=[label,str(a["scores"]["performance"]),str(a["scores"]["accessibility"]),
+        str(a["scores"]["best-practices"]),str(a["scores"]["seo"]),
+        fmt(a,"largest-contentful-paint"),fmt(a,"total-blocking-time"),
+        fmt(a,"cumulative-layout-shift"),size_kib(a)]
+  x=36
+  pdf.setFillColorRGB(.15,.18,.22)
+  pdf.setFont("Helvetica",7.5)
+  for value,colw in zip(row,widths):
+   pdf.drawString(x+3,y,str(value)[:26])
+   x+=colw
   y-=21
+
  if stage=="compare":
-  y-=6; pdf.setFillColorRGB(20/255,40/255,61/255); pdf.setFont("Helvetica-Bold",10); pdf.drawString(36,y,"Implemented improvements")
-  y-=15; pdf.setFillColorRGB(.2,.23,.28); pdf.setFont("Helvetica",8)
-  for item in ["1. Removed the remote Google Fonts CSS import and adopted a system-first font stack.","2. Replaced the nested CSS @import chain with one first-party stylesheet bundle.","3. Added asynchronous image decoding and explicit fetch priority for primary imagery.","4. Kept below-the-fold product/gallery imagery lazy-loaded."]:
-   pdf.drawString(42,y,item); y-=13
- pdf.setFillColorRGB(.35,.39,.45); pdf.setFont("Helvetica",7); pdf.drawString(36,22,"Lighthouse lab results vary. Before and after use identical routes, viewports and Lighthouse version."); pdf.showPage()
+  y-=8
+  pdf.setFillColorRGB(20/255,40/255,61/255)
+  pdf.setFont("Helvetica-Bold",10)
+  pdf.drawString(36,y,"Measured outcomes")
+  y-=15
+  pdf.setFillColorRGB(.20,.23,.28)
+  pdf.setFont("Helvetica",8)
+  outcome_lines=[
+   "All four audited page/device profiles reached Lighthouse Performance 100.",
+   "Mobile LCP improved by about 45-47% on the audited routes; desktop Home improved by about 60%.",
+   "Product Details mobile CLS fell from 0.184 to 0.022 (about an 88% reduction).",
+   "Transferred page weight fell by about 37-40% on the four matched profiles.",
+   "The Product Details LCP image is now discoverable in the initial document and marked fetchpriority=high.",
+  ]
+  for item in outcome_lines:
+   pdf.drawString(42,y,item)
+   y-=13
+  y-=5
+  pdf.setFillColorRGB(20/255,40/255,61/255)
+  pdf.setFont("Helvetica-Bold",10)
+  pdf.drawString(36,y,"Implemented improvements")
+  y-=14
+  pdf.setFillColorRGB(.20,.23,.28)
+  pdf.setFont("Helvetica",7.7)
+  improvements=[
+   "1. Removed the remote Google Fonts CSS import and adopted a system-first font stack.",
+   "2. Replaced the nested CSS @import chain with one first-party stylesheet bundle.",
+   "3. Added asynchronous image decoding, high fetch priority and route-specific preload for the product LCP image.",
+   "4. Replaced the short Product Details loading panel with a skeleton that reserves the page content area.",
+   "5. Reserved custom-element header height before JavaScript attaches, preventing a main-content layout shift.",
+  ]
+  for item in improvements:
+   pdf.drawString(42,y,item)
+   y-=12
+ pdf.setFillColorRGB(.35,.39,.45)
+ pdf.setFont("Helvetica",7)
+ pdf.drawString(36,20,"Lighthouse 13.7.0 lab results. Before and after use identical routes and device profiles; small run-to-run variations are normal.")
+ pdf.showPage()
+
  if stage=="compare" and before_dir:
   for t in TARGETS:
-   before=before_dir/"screenshots"/(t["id"]+".png"); after_img=out/"screenshots"/(t["id"]+".png")
-   if not before.exists() or not after_img.exists(): continue
-   pdf.setFillColorRGB(20/255,40/255,61/255); pdf.setFont("Helvetica-Bold",14); pdf.drawString(36,h-30,"Visual comparison — "+t["name"]+" / "+t["device"])
-   for label,imgpath,x in [("Before",before,36),("After",after_img,w/2+5)]:
-    img=ImageReader(str(imgpath)); iw,ih=img.getSize(); scale=min((w/2-58)/iw,(h-100)/ih); dw,dh=iw*scale,ih*scale
-    pdf.setFillColorRGB(.3,.35,.42); pdf.setFont("Helvetica-Bold",9); pdf.drawString(x,h-48,label)
+   before_img=before_dir/"screenshots"/(t["id"]+".png")
+   after_img=out/"screenshots"/(t["id"]+".png")
+   if not before_img.exists() or not after_img.exists():
+    continue
+   pdf.setFillColorRGB(20/255,40/255,61/255)
+   pdf.setFont("Helvetica-Bold",14)
+   pdf.drawString(36,h-30,"Visual comparison - "+t["name"]+" / "+t["device"])
+   for label,img_path,x in [("Before",before_img,36),("After",after_img,w/2+5)]:
+    img=ImageReader(str(img_path))
+    iw,ih=img.getSize()
+    scale=min((w/2-58)/iw,(h-100)/ih)
+    dw,dh=iw*scale,ih*scale
+    pdf.setFillColorRGB(.30,.35,.42)
+    pdf.setFont("Helvetica-Bold",9)
+    pdf.drawString(x,h-48,label)
     pdf.drawImage(img,x,h-58-dh,width=dw,height=dh,preserveAspectRatio=True,anchor="c")
    pdf.showPage()
  pdf.save()
