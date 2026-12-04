@@ -40,3 +40,13 @@
   .pf-spinner,.pf-product-skeleton-image { animation:none; }
   .pf-toast { transition:none; }
 }
+
+/* Keep contact controls inside their grid columns at tablet widths. */
+.pf-contact-form .pf-input,
+.pf-contact-form .pf-select,
+.pf-contact-form .pf-textarea {
+  display:block;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
