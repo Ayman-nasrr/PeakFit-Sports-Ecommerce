@@ -89,7 +89,7 @@ function initialize() {
   });
 
   document.addEventListener("click",event=>{
-    if(panel&&!panel.hidden&&!header.contains(event.target)) openPanel(false);
+    if(panel&&!panel.hidden&&!event.composedPath().includes(header)) openPanel(false);
   });
   document.addEventListener("keydown",event=>{
     if(event.key==="Escape"&&panel&&!panel.hidden) { openPanel(false); toggle.focus(); }
