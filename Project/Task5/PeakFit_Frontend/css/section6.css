@@ -1,0 +1,43 @@
+/* Section 6 — D1: catalogue interactions, result states and pagination */
+.pf-filter-heading-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pf-filter-heading-row .pf-filter-title { margin: 0 0 12px; }
+.pf-text-button { border: 0; padding: 2px 0; background: transparent; color: var(--pf-blue); font-size: 10px; font-weight: 750; cursor: pointer; }
+.pf-filter-group { min-width: 0; padding: 0 0 16px; margin: 0 0 15px; border: 0; border-bottom: 1px solid #EDF0F4; }
+.pf-filter-group:last-of-type { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+.pf-filter-group legend { display: block; width: 100%; padding: 0; }
+.pf-filter-option { cursor: pointer; }
+.pf-filter-option input { width: 14px; height: 14px; flex: 0 0 auto; }
+.pf-price-fields { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: 7px; }
+.pf-price-field { display: grid; min-width: 0; gap: 5px; }
+.pf-price-field label, .pf-sort-control label { color: var(--pf-slate); font-size: 10px; font-weight: 700; }
+.pf-price-field .pf-input { min-width: 0; min-height: 38px; padding: 8px; font-size: 11px; }
+.pf-price-dash { padding-bottom: 9px; color: var(--pf-muted); }
+.pf-filter-group .pf-select { min-height: 40px; padding: 8px 10px; font-size: 11px; }
+.pf-listing-controls { justify-content: space-between; }
+.pf-sort-control { display: flex; align-items: center; gap: 9px; }
+.pf-sort-preview { min-width: 174px; max-width: 210px; }
+.pf-results-section { min-width: 0; }
+.pf-state-panel { display: grid; min-height: 240px; place-content: center; justify-items: center; gap: 9px; padding: 26px; border: 1px dashed var(--pf-border); border-radius: var(--pf-radius-card); background: #fff; color: var(--pf-muted); text-align: center; }
+.pf-state-panel h2 { margin: 0; color: var(--pf-navy); font-size: 18px; }
+.pf-state-panel p { max-width: 390px; margin: 0 0 7px; font-size: 12px; line-height: 1.65; }
+.pf-state-panel strong { color: var(--pf-navy); font-size: 13px; }
+.pf-state-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; background: #EAF2FF; color: var(--pf-blue); font-size: 24px; font-weight: 700; }
+.pf-spinner { width: 32px; height: 32px; border: 3px solid #D9E5F6; border-top-color: var(--pf-blue); border-radius: 50%; animation: pf-spin .8s linear infinite; }
+@keyframes pf-spin { to { transform: rotate(360deg); } }
+.pf-listing-grid[hidden] { display: none !important; }
+.pf-listing-grid[aria-busy="true"] { opacity: .6; }
+.pf-pagination { gap: 14px; }
+.pf-pagination[hidden] { display: none !important; }
+.pf-page-number { cursor: pointer; }
+.pf-page-number:disabled { cursor: not-allowed; opacity: .42; }
+.pf-page-info { color: var(--pf-muted); font-size: 11px; font-weight: 700; }
+@media (max-width: 760px) {
+  .pf-listing-controls { align-items: flex-start; }
+  .pf-sort-control { width: 100%; justify-content: space-between; }
+  .pf-sort-preview { flex: 1; max-width: none; }
+  .pf-filter-panel .pf-filter-content { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .pf-filter-panel .pf-filter-content { grid-template-columns: 1fr; }
+  .pf-price-fields { max-width: 280px; }
+}

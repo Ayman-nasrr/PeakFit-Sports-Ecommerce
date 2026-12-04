@@ -1,0 +1,35 @@
+# PeakFit Sports — Section 6: Front-End II
+
+Official section title: Front-End II: Interactivity, Validation & Performance.
+
+## Official deliverables
+
+| ID | Deliverable | Expected result |
+|---|---|---|
+| D1 | Search, Filter, Sort and Pagination | Name search; category, price and rating filters; price and newest sorting; pagination/infinite scroll; no full reload; JSON/API-ready data. |
+| D2 | Product Details Interactions | Image gallery, variant selection, quantity selector, add-to-cart feedback. |
+| D3 | Forms and Validation | Register, login and contact forms; field-level client validation; password strength hint. |
+| D4 | Mini Cart (UI State) | Header item count and subtotal; cart state in local state or localStorage. |
+| D5 | UX States | Loading, empty-result and error states; toast/alert feedback for user actions. |
+| D6 | Performance Report and Live Demo | Lighthouse screenshots before/after; at least three improvements; hosted or local demo URL; PDF report. |
+
+## D1 — current implementation
+
+Implemented in the cumulative front-end under Task5/PeakFit_Frontend:
+- Product data is now separate JSON in assets/data/products.json.
+- The repository adapter loads JSON using Fetch and can be replaced by an API adapter.
+- Header search is debounced and updates results without reloading the page.
+- Category, minimum/maximum price and minimum rating filters combine.
+- Sorting supports recommended, price low-to-high, price high-to-low and newest first.
+- Pagination displays six products per page.
+- Catalogue loading, empty and error states are included.
+
+Browser test: Task5/PeakFit_Frontend/evidence/test_d1_catalogue.py.
+
+## Remaining work
+
+D2 through D6 are not complete yet. We will implement and test them in order. D3 register/login validation is client-side only in this section; real authentication and server-side checks belong to Section 7. Mini-cart UI state uses localStorage as a front-end preview and is not a real order/cart backend. Performance evidence must be measured with Lighthouse before and after documented improvements.
+
+## Run the project
+
+From Task5/PeakFit_Frontend, run Python's HTTP server on port 5500 and open http://localhost:5500.

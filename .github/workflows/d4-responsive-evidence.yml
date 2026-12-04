@@ -1,10 +1,11 @@
-name: PeakFit D4 Responsive Evidence
+name: PeakFit Front-End Evidence and Checks
 
 on:
   push:
     branches: [main]
     paths:
       - 'Project/Task5/PeakFit_Frontend/**'
+      - 'Project/Task6/**'
       - '.github/workflows/d4-responsive-evidence.yml'
   workflow_dispatch:
 
@@ -12,10 +13,10 @@ permissions:
   contents: read
 
 jobs:
-  capture-responsive-evidence:
-    name: Capture 18 responsive screenshots and build PDF
+  frontend-checks:
+    name: D1 Catalogue checks and D4 responsive evidence
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -27,7 +28,7 @@ jobs:
           cache: pip
           cache-dependency-path: Project/Task5/PeakFit_Frontend/evidence/requirements-evidence.txt
 
-      - name: Install evidence dependencies
+      - name: Install browser test dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r Project/Task5/PeakFit_Frontend/evidence/requirements-evidence.txt
@@ -35,16 +36,21 @@ jobs:
       - name: Install Chromium
         run: python -m playwright install --with-deps chromium
 
-      - name: Capture responsive screenshots and create PDF
+      - name: Run Section 6 D1 catalogue functional tests
+        run: |
+          cd Project/Task5/PeakFit_Frontend/evidence
+          python test_d1_catalogue.py
+
+      - name: Capture D4 responsive screenshots and create PDF
         run: |
           cd Project/Task5/PeakFit_Frontend/evidence
           python capture_responsive.py
 
-      - name: Upload D4 evidence and exact repository source snapshot
+      - name: Upload D4 evidence and current source snapshot
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: PeakFit-D4-and-Section5-Source
+          name: PeakFit-Frontend-D4-and-D1-Evidence
           path: |
             README.md
             .gitignore
@@ -52,5 +58,6 @@ jobs:
             CONTRIBUTING.md
             .github/workflows/d4-responsive-evidence.yml
             Project/Task5/**
+            Project/Task6/**
           if-no-files-found: warn
           retention-days: 30
