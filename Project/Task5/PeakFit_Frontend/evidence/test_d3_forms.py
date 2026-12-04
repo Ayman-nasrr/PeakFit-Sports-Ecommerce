@@ -65,6 +65,7 @@ def main() -> int:
             # Login: invalid email and missing password should be shown beside each field.
             page.goto(base + "/login.html", wait_until="networkidle")
             page.locator("#login-email").fill("not-an-email")
+            page.locator("#login-password").fill("")
             page.locator("[data-login-form] button[type=submit]").click()
             assert "email address used" in page.locator('[data-error-for="email"]').inner_text()
             assert "Enter your password" in page.locator('[data-error-for="password"]').inner_text()
