@@ -2,51 +2,53 @@
 
 PeakFit Sports is a single-store B2C sports and fitness e-commerce project targeting customers in Egypt.
 
-## Current GitHub contents
+## Project progress
 
-The repository contains the Section 5 front-end source code, shared repository guidelines and the D4 responsive evidence workflow. The earlier Sections 1–4 deliverables remain in the team's previously prepared project package and can be added to this repository in a later documentation-sync commit.
+| Section | Scope | Status |
+|---|---|---|
+| 1 | Business Analysis & ERD | Prepared |
+| 2 | Relational Schema & Database | Prepared |
+| 3 | Requirements Analysis & UML | Prepared |
+| 4 | UI/UX Design & Interactive Prototype | Prepared |
+| 5 | Front-End I: Pages, Components & Responsive Layout | Prepared; team commits from all members remain required |
+| 6 | Front-End II: Interactivity, Validation & Performance | In progress — D1 implemented and automated browser tests passed |
+| 7–12 | Back-End, Admin, Cart/Orders, Payment/Security, Testing/Deployment, Final Delivery | Planned |
 
-## Section 5 — Front-End I
+## Section 5 front-end
 
-Source code: [Project/Task5/PeakFit_Frontend](Project/Task5/PeakFit_Frontend)
+Source code: Project/Task5/PeakFit_Frontend/
 
-### Core pages
-- Home — `index.html`
-- Product listing — `products.html`
-- Product details — `product-details.html`
-- About — `about.html`
-- Contact — `contact.html`
-- FAQ — `faq.html`
+Core pages:
+- Home — index.html
+- Product listing — products.html
+- Product details — product-details.html
+- About — about.html
+- Contact — contact.html
+- FAQ — faq.html
 
-### Run locally
+## Section 6
 
-Open a terminal inside `Project/Task5/PeakFit_Frontend`:
+Official brief: Front-End II — Interactivity, Validation & Performance.
 
-```bash
+Section 6 deliverables and status are documented in Project/Task6/README_Section6.md.
+
+D1 — Search, Filter, Sort and Pagination is implemented using JSON catalogue data and a Fetch-based repository adapter. Its Chromium browser tests passed in GitHub Actions:
+https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce/actions/runs/47407154912
+
+D2 through D6 remain in progress/planned and must not be treated as complete until implemented and tested.
+
+## Run locally
+
+Open a terminal in Project/Task5/PeakFit_Frontend and run:
+
 python -m http.server 5500
-```
 
-Then open [http://localhost:5500](http://localhost:5500).
-
-### Technology
-- HTML5
-- CSS3 with centralized design tokens
-- Vanilla JavaScript (ES modules)
-- SVG artwork
-- Git and GitHub
-
-## D4 — Responsive evidence
-
-The automated Chromium capture completed successfully. It generated 18 full-page screenshots (six core pages × three viewport sizes) and an 18-page PDF. The latest GitHub Actions run and its downloadable artifact are available here:
-
-[PeakFit D4 Responsive Evidence — GitHub Actions run](https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce/actions/runs/46780069114)
-
-The artifact contains the PDF, all PNG screenshots, a Markdown test report and the JSON results. Browser checks reported zero horizontal-overflow cases, zero broken images, zero JavaScript page errors and HTTP 200 for all 18 page/viewport combinations.
+Then open http://localhost:5500.
 
 ## Team collaboration
 
-Each student must work under their own GitHub account and use their own verified commit identity. See [CONTRIBUTING.md](CONTRIBUTING.md). The Section 5 brief requires visible commits from every team member; no commit history should be fabricated.
+Every student must work under their own GitHub account and use their own verified commit identity. See CONTRIBUTING.md. Do not fabricate contributions or commit under another member's identity.
 
-## Scope boundary
+## Scope note
 
-Section 5 delivers the static responsive storefront foundation. Advanced search/filtering, cart behavior, authentication, checkout, payment and backend/database integration are reserved for later sections. Product data is currently static presentation data.
+The current product catalogue is mock JSON data. The frontend is prepared for a future API adapter; authentication, server-side authorization, database persistence, real order processing and payment belong to later sections.

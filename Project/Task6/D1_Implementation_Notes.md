@@ -19,16 +19,21 @@
 
 The createdAt dates in products.json are sample values used for the newest-first demo sort, not production catalogue records.
 
-## Browser test checklist
-- Search for Resistance Bands Set; verify it is the only result.
-- Search for a non-existing product; verify the empty-result state appears.
-- Select Gym & Strength and minimum rating 4.5; verify both conditions apply together.
-- Set minimum price 300 and maximum price 1900; verify only matching products remain.
-- Sort by price low-to-high and high-to-low; verify order changes.
-- Select Newest first; verify Training Duffle Bag appears first using sample createdAt values.
-- Navigate to page 2; verify the URL does not change and two products are visible.
-- Clear filters; verify all controls are reset.
-- Use keyboard-only operation for the search, checkboxes, selects and pagination.
+## Automated browser checks — PASS
+- Search for Resistance Bands Set returns only that result.
+- Search for a non-existing product displays the empty-result state.
+- Gym & Strength + minimum rating 4.5 + price 300–1900 returns the expected two products.
+- Price ascending and descending sorts return the expected first product.
+- Newest-first sort places Training Duffle Bag first using the sample createdAt values.
+- Page 2 shows two products and does not change the URL.
+- Clearing filters resets the controls and restores all eight products.
+- No uncaught JavaScript errors occurred.
+
+GitHub Actions run:
+https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce/actions/runs/47407154912
+
+## Manual check still required
+Use Tab, Shift+Tab, Space, Enter and arrow keys to operate search, category checkboxes, price fields, rating, sort and pagination without using a mouse.
 
 ## Status
-D1 implementation is complete pending a successful browser test run and manual keyboard-only verification.
+D1 implementation and automated Chromium tests are complete. Final sign-off is pending the manual keyboard-only walkthrough.
