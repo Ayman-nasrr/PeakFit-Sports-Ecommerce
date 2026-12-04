@@ -41,6 +41,11 @@ jobs:
           cd Project/Task5/PeakFit_Frontend/evidence
           python test_d1_catalogue.py
 
+      - name: Run Section 6 D2 product details interaction tests
+        run: |
+          cd Project/Task5/PeakFit_Frontend/evidence
+          python test_d2_product_details.py
+
       - name: Capture D4 responsive screenshots and create PDF
         run: |
           cd Project/Task5/PeakFit_Frontend/evidence

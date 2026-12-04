@@ -1,78 +1,160 @@
 import { getProduct, formatEGP } from "../data/product-repository.js";
 
-const params = new URLSearchParams(window.location.search);
-const productId = params.get("id") || "dumbbells";
-const setText = (selector, value) => {
-  const element = document.querySelector(selector);
-  if (element) element.textContent = value;
+const productId = new URLSearchParams(window.location.search).get("id") || "bands";
+const el = (selector) => document.querySelector(selector);
+const ui = {
+  name: el("[data-product-name]"), category: el("[data-product-category]"),
+  price: el("[data-product-price]"), stock: el("[data-product-stock]"),
+  description: el("[data-product-description]"), rating: el("[data-product-rating]"),
+  sku: el("[data-product-sku]"), mainImage: el("[data-gallery-main]"),
+  thumbs: el("[data-gallery-thumbs]"), caption: el("[data-gallery-caption]"),
+  variants: el("[data-product-variants]"), quantity: el("[data-product-quantity]"),
+  decrease: el("[data-quantity-decrease]"), increase: el("[data-quantity-increase]"),
+  hint: el("[data-quantity-hint]"), quantityError: el("[data-quantity-error]"),
+  addButton: el("[data-add-to-cart]"), feedback: el("[data-add-feedback]")
 };
+let product;
 
-async function initializeProductDetails() {
-  const product = await getProduct(productId);
-  if (!product) {
-    setText("[data-product-name]", "Product not found");
-    setText("[data-product-description]", "The product may have been removed from the catalogue.");
-    const button = document.querySelector("[data-add-to-cart-preview]");
-    if (button) button.disabled = true;
-    return;
-  }
-
-  setText("[data-product-name]", product.name);
-  setText("[data-product-category]", product.category);
-  setText("[data-product-price]", formatEGP(product.price));
-  setText("[data-product-stock]", product.stock > 0 ? product.stock + " units available" : "Currently out of stock");
-  setText("[data-product-description]", product.description);
-  setText("[data-product-rating]", "★ " + product.rating + "  (" + product.reviews + " customer ratings)");
-  setText("[data-product-sku]", "SKU: " + product.sku);
-
-  const mainImage = document.querySelector("[data-gallery-main]");
-  if (mainImage) {
-    mainImage.src = product.image;
-    mainImage.alt = product.alt;
-  }
-
-  document.querySelectorAll("[data-gallery-thumb]").forEach((thumb) => {
-    thumb.src = product.image;
-    thumb.alt = "Alternate view of " + product.name;
-    thumb.addEventListener("click", () => {
-      if (mainImage) mainImage.src = thumb.src;
-      document.querySelectorAll(".pf-gallery-thumb").forEach((item) => {
-        item.classList.toggle("is-active", item === thumb.closest(".pf-gallery-thumb"));
-      });
-    });
+function toast(title, message) {
+  window.dispatchEvent(new CustomEvent("pf:toast", { detail: { title, message } }));
+}
+function showGalleryImage(index, gallery) {
+  const image = gallery[index];
+  if (!image) return;
+  ui.mainImage.src = image.src;
+  ui.mainImage.alt = image.alt || product.alt;
+  ui.thumbs.querySelectorAll("button").forEach((button) => {
+    const active = Number(button.dataset.galleryIndex) === index;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
   });
-
-  const variantSelect = document.querySelector("[data-product-variants]");
-  if (variantSelect) {
-    variantSelect.replaceChildren(...product.variants.map((variant) => {
-      const option = document.createElement("option");
-      option.value = variant;
-      option.textContent = variant;
-      return option;
-    }));
+  ui.caption.textContent = "Image " + (index + 1) + " of " + gallery.length;
+}
+function renderGallery(item) {
+  const gallery = Array.isArray(item.gallery) && item.gallery.length
+    ? item.gallery : [{ src: item.image, alt: item.alt }];
+  ui.thumbs.replaceChildren();
+  gallery.forEach((image, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "pf-gallery-thumb" + (index === 0 ? " is-active" : "");
+    button.dataset.galleryIndex = String(index);
+    button.setAttribute("aria-label", "Show product image " + (index + 1));
+    button.setAttribute("aria-pressed", String(index === 0));
+    const img = document.createElement("img");
+    img.src = image.src; img.alt = ""; img.loading = "lazy";
+    button.append(img);
+    button.addEventListener("click", () => showGalleryImage(index, gallery));
+    ui.thumbs.append(button);
+  });
+  showGalleryImage(0, gallery);
+}
+function clearError() {
+  ui.quantityError.hidden = true;
+  ui.quantityError.textContent = "";
+  ui.quantity.classList.remove("is-invalid");
+  ui.quantity.removeAttribute("aria-invalid");
+}
+function quantityError(message) {
+  ui.quantityError.textContent = message;
+  ui.quantityError.hidden = false;
+  ui.quantity.classList.add("is-invalid");
+  ui.quantity.setAttribute("aria-invalid", "true");
+  ui.quantity.focus();
+  toast("Check quantity", message);
+}
+function validateQuantity() {
+  const raw = ui.quantity.value.trim();
+  const value = Number(raw);
+  if (!raw || !Number.isInteger(value) || value < 1) {
+    quantityError("Enter a whole-number quantity of at least 1.");
+    return null;
   }
-
-  const quantityInput = document.querySelector("#product-quantity");
-  if (quantityInput) {
-    quantityInput.max = String(product.stock);
-    quantityInput.value = product.stock > 0 ? "1" : "0";
-    quantityInput.disabled = product.stock <= 0;
+  if (value > product.stock) {
+    quantityError("Only " + product.stock + " units are available.");
+    return null;
   }
+  clearError();
+  return value;
+}
+function updateQuantityButtons() {
+  const value = Number(ui.quantity.value);
+  ui.decrease.disabled = !Number.isInteger(value) || value <= 1;
+  ui.increase.disabled = !Number.isInteger(value) || value >= product.stock;
+}
+function initializeQuantity() {
+  ui.quantity.min = "1";
+  ui.quantity.max = String(product.stock);
+  ui.quantity.step = "1";
+  ui.quantity.value = product.stock > 0 ? "1" : "0";
+  ui.quantity.disabled = product.stock <= 0;
+  ui.decrease.disabled = product.stock <= 0;
+  ui.increase.disabled = product.stock <= 0;
+  ui.addButton.disabled = product.stock <= 0;
+  ui.hint.textContent = product.stock > 0
+    ? "Maximum " + product.stock + " units per item." : "This product is out of stock.";
 
-  const addButton = document.querySelector("[data-add-to-cart-preview]");
-  if (addButton && product.stock <= 0) {
-    addButton.disabled = true;
-    addButton.textContent = "Currently unavailable";
-  }
-  addButton?.addEventListener("click", () => {
-    window.dispatchEvent(new CustomEvent("pf:toast", {
-      detail: { title: "Product selected", message: "Cart functionality will be implemented in the Cart & Orders stage." }
-    }));
+  ui.quantity.addEventListener("input", () => { clearError(); updateQuantityButtons(); });
+  ui.quantity.addEventListener("change", updateQuantityButtons);
+  ui.decrease.addEventListener("click", () => {
+    const value = Number(ui.quantity.value);
+    if (Number.isInteger(value) && value > 1) {
+      ui.quantity.value = String(value - 1); clearError(); updateQuantityButtons();
+    }
+  });
+  ui.increase.addEventListener("click", () => {
+    const value = Number(ui.quantity.value);
+    if (Number.isInteger(value) && value < product.stock) {
+      ui.quantity.value = String(value + 1); clearError(); updateQuantityButtons();
+    }
   });
 }
+function addToCartPreview() {
+  const quantity = validateQuantity();
+  if (quantity === null) return;
+  const variant = ui.variants.value || "";
+  const item = {
+    productId: product.id, productName: product.name,
+    unitPrice: Number(product.price), quantity, variant,
+    image: product.image, sku: product.sku
+  };
 
-initializeProductDetails().catch((error) => {
-  console.error("Product details could not be loaded:", error);
-  setText("[data-product-name]", "Product details unavailable");
-  setText("[data-product-description]", "Please refresh the page and try again.");
-});
+  // D4 Mini Cart will subscribe to this event and persist the cart in localStorage.
+  window.dispatchEvent(new CustomEvent("pf:add-to-cart", { detail: item }));
+  const message = quantity + " × " + product.name +
+    (variant ? " (" + variant + ")" : "") + " added to your cart preview.";
+  ui.feedback.textContent = message;
+  ui.feedback.hidden = false;
+  toast("Added to cart", message);
+}
+async function initialize() {
+  try {
+    product = await getProduct(productId);
+    if (!product) throw new Error("This product could not be found in the catalogue.");
+    ui.name.textContent = product.name;
+    ui.category.textContent = product.category;
+    ui.price.textContent = formatEGP(product.price);
+    ui.stock.textContent = product.stock > 0 ? product.stock + " units available" : "Currently out of stock";
+    ui.description.textContent = product.description;
+    ui.rating.textContent = "★ " + product.rating + " (" + product.reviews + " customer ratings)";
+    ui.sku.textContent = "SKU: " + product.sku;
+    renderGallery(product);
+
+    ui.variants.replaceChildren(...(product.variants || []).map((variant) => {
+      const option = document.createElement("option");
+      option.value = variant; option.textContent = variant;
+      return option;
+    }));
+    ui.variants.disabled = !product.variants?.length;
+
+    initializeQuantity();
+    ui.addButton.addEventListener("click", addToCartPreview);
+  } catch (error) {
+    console.error("Product details could not be loaded:", error);
+    ui.name.textContent = "Product details unavailable";
+    ui.description.textContent = error.message || "Please refresh the page and try again.";
+    ui.addButton.disabled = true;
+    toast("Product unavailable", "We could not load this product. Please try again.");
+  }
+}
+initialize();
