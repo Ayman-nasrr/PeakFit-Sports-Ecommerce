@@ -1,6 +1,6 @@
 """Chromium functional tests for Section 6 D5 loading, empty, error and feedback UX states."""
 from __future__ import annotations
-import asyncio
+import time
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -28,9 +28,9 @@ def main() -> int:
             page.set_default_timeout(8000)
             page.set_default_navigation_timeout(12000)
             page.on("pageerror", lambda error: errors.append(str(error)))
-            async def delay_catalogue(route):
-                await asyncio.sleep(0.45)
-                await route.continue_()
+            def delay_catalogue(route):
+                time.sleep(0.45)
+                route.continue_()
             page.route("**/assets/data/products.json", delay_catalogue)
             page.goto(base+"/products.html",wait_until="domcontentloaded")
             assert page.locator("[data-loading-state]").is_visible()
@@ -57,13 +57,13 @@ def main() -> int:
             retry_page.set_default_navigation_timeout(12000)
             retry_page.on("pageerror", lambda error: errors.append(str(error)))
             attempts = {"count":0}
-            async def fail_once(route):
+            def fail_once(route):
                 attempts["count"] += 1
                 if attempts["count"] == 1:
-                    await asyncio.sleep(0.25)
-                    await route.abort()
+                    time.sleep(0.25)
+                    route.abort()
                 else:
-                    await route.continue_()
+                    route.continue_()
             retry_page.route("**/assets/data/products.json", fail_once)
             retry_page.goto(base+"/products.html",wait_until="domcontentloaded")
             retry_page.wait_for_selector("[data-error-state]:not([hidden])")
@@ -82,13 +82,13 @@ def main() -> int:
             detail_page.set_default_navigation_timeout(12000)
             detail_page.on("pageerror", lambda error: errors.append(str(error)))
             detail_attempts = {"count":0}
-            async def detail_fail_once(route):
+            def detail_fail_once(route):
                 detail_attempts["count"] += 1
                 if detail_attempts["count"] == 1:
-                    await asyncio.sleep(0.35)
-                    await route.abort()
+                    time.sleep(0.35)
+                    route.abort()
                 else:
-                    await route.continue_()
+                    route.continue_()
             detail_page.route("**/assets/data/products.json", detail_fail_once)
             detail_page.goto(base+"/product-details.html?id=bands",wait_until="domcontentloaded")
             assert detail_page.locator("[data-product-loading]").is_visible()
@@ -109,11 +109,11 @@ def main() -> int:
             home.set_default_timeout(8000)
             home.set_default_navigation_timeout(12000)
             home.on("pageerror", lambda error: errors.append(str(error)))
-            async def delay_home_catalogue(route):
-                await asyncio.sleep(0.5)
-                await route.continue_()
-            async def break_product_images(route):
-                await route.abort()
+            def delay_home_catalogue(route):
+                time.sleep(0.5)
+                route.continue_()
+            def break_product_images(route):
+                route.abort()
             home.route("**/assets/data/products.json", delay_home_catalogue)
             home.route("**/assets/images/**", break_product_images)
             home.goto(base+"/index.html",wait_until="domcontentloaded")
