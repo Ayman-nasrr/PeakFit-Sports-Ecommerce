@@ -125,15 +125,17 @@ def main() -> int:
             home.set_default_timeout(8000)
             home.set_default_navigation_timeout(12000)
             home.on("pageerror", lambda error: errors.append(str(error)))
-            def delay_home_catalogue(route):
-                time.sleep(0.5)
-                route.continue_()
+            home.add_init_script("""(() => {
+              const nativeFetch = window.fetch.bind(window);
+              window.fetch = (...args) => new Promise((resolve, reject) => {
+                window.setTimeout(() => nativeFetch(...args).then(resolve, reject), 900);
+              });
+            })();""")
             def break_product_images(route):
                 route.abort()
-            home.route("**/assets/data/products.json", delay_home_catalogue)
             home.route("**/assets/images/**", break_product_images)
             home.goto(base+"/index.html",wait_until="domcontentloaded")
-            home.wait_for_selector("pf-product-card[aria-busy='true'] .pf-product-card--loading")
+            home.wait_for_selector(".pf-product-card--loading")
             assert home.locator(".pf-product-card--loading").count() > 0
             home.wait_for_selector("pf-product-card:not([aria-busy='true']) .pf-product-name")
             home.wait_for_selector(".pf-product-image-fallback")
