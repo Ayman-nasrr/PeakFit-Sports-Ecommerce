@@ -76,7 +76,24 @@ def main() -> int:
             assert attempts["count"] >= 2
             print("D5 checkpoint: catalogue retry passed", flush=True)
 
-            # Product details has loading and a retryable error panel.
+            # Product details shows its loading panel while the JSON request is pending.
+            detail_loading = browser.new_page(viewport={"width":1440,"height":1000})
+            detail_loading.set_default_timeout(8000)
+            detail_loading.set_default_navigation_timeout(12000)
+            async_noop = None
+            def delay_detail_load(route):
+                time.sleep(0.55)
+                route.continue_()
+            detail_loading.route("**/assets/data/products.json", delay_detail_load)
+            detail_loading.goto(base+"/product-details.html?id=bands",wait_until="domcontentloaded")
+            assert detail_loading.locator("[data-product-loading]").is_visible()
+            detail_loading.wait_for_function("()=>document.querySelector('[data-product-name]')?.textContent==='Resistance Bands Set'")
+            assert detail_loading.locator("[data-product-loading]").is_hidden()
+            assert detail_loading.locator(".pf-product-layout").is_visible()
+            print("D5 checkpoint: product-details loading state passed", flush=True)
+            detail_loading.close()
+
+            # Product details exposes a retryable error panel after a failed request.
             detail_page = browser.new_page(viewport={"width":1440,"height":1000})
             detail_page.set_default_timeout(8000)
             detail_page.set_default_navigation_timeout(12000)
@@ -91,7 +108,6 @@ def main() -> int:
                     route.continue_()
             detail_page.route("**/assets/data/products.json", detail_fail_once)
             detail_page.goto(base+"/product-details.html?id=bands",wait_until="domcontentloaded")
-            assert detail_page.locator("[data-product-loading]").is_visible()
             detail_page.wait_for_selector("[data-product-error]:not([hidden])")
             assert detail_page.locator(".pf-product-layout").is_hidden()
             assert detail_page.locator("[data-product-error]").get_attribute("role")=="alert"
@@ -102,7 +118,7 @@ def main() -> int:
             assert detail_page.locator(".pf-product-layout").is_visible()
             assert detail_page.locator("pf-toast").get_attribute("data-type")=="success"
             assert detail_attempts["count"] >= 2
-            print("D5 checkpoint: product-details retry passed", flush=True)
+            print("D5 checkpoint: product-details error and retry passed", flush=True)
 
             # Product cards expose skeleton loading and a retryable error card for missing IDs.
             home = browser.new_page(viewport={"width":1440,"height":1000})
