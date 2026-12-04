@@ -10,7 +10,7 @@ Official section title: Front-End II: Interactivity, Validation & Performance.
 | D2 | Product Details Interactions | Image gallery, variant selection, quantity selector, add-to-cart feedback. | Implemented; automated Chromium tests passed. |
 | D3 | Forms and Validation | Register, login and contact forms; field-level client validation; password strength hint. | Implemented; automated Chromium tests passed. Manual keyboard walkthrough pending. |
 | D4 | Mini Cart (UI State) | Header cart icon, item count and subtotal; localStorage cart state. | Implemented; automated Chromium tests passed. |
-| D5 | UX States | Loading, empty-result and error states; toast/alert messages for user actions. | Implemented; automated Chromium tests running. |
+| D5 | UX States | Loading, empty-result and error states; toast/alert messages for user actions. | Implemented; automated Chromium tests passed. |
 | D6 | Performance Report and Live Demo | Lighthouse before/after screenshots with at least 3 improvements; hosted or local demo URL; PDF report. | Pending |
 
 ## D1 — Search, Filter, Sort and Pagination
@@ -50,13 +50,23 @@ Official section title: Front-End II: Interactivity, Validation & Performance.
 - Toast: info/success/warning/error variants, polite/assertive live-region behavior, auto-dismiss and a keyboard-accessible dismiss button.
 - Alert: text-safe rendering and status/alert semantics based on severity.
 - User actions emit typed feedback without replacing inline validation or empty/error panels.
+- Contact form controls fit their grid columns at tablet widths.
 - Test: `evidence/test_d5_ux_states.py`.
 
-## Latest automated verification
-The D1–D5 workflow runs the catalogue, product details, forms, mini-cart and UX-state browser suites, then regenerates the 18-page responsive evidence PDF.
+## Latest automated verification — PASS
+
+GitHub Actions:
+https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce/actions/runs/47425087272
+
+D1–D5 Chromium suites passed. The run also regenerated the responsive evidence:
+- 18 screenshots captured across six pages and three viewports.
+- Zero horizontal-overflow cases.
+- Zero broken images.
+- Zero JavaScript page errors.
+- Zero non-200 page responses.
 
 ## Remaining work
-D1–D5 implementations are in place. A manual keyboard-only walkthrough remains before final sign-off. D6 requires measured Lighthouse before/after evidence and a stable demo URL.
+D1–D5 implementations and automated tests are complete. A manual keyboard-only walkthrough remains before final sign-off. D6 requires measured Lighthouse before/after evidence and a stable demo URL.
 
 The cart is a front-end preview only; it does not create an order or reserve real stock. Checkout, database persistence and payments belong to later sections.
 

@@ -12,8 +12,11 @@
 5. Alert feedback: safe text rendering, with `role=status` for informational/success/warning messages and `role=alert` for errors.
 6. Action feedback: catalogue retry, filter reset, product added, invalid quantity, form confirmation and cart operations use the shared toast event where appropriate. Inline field errors remain beside their fields.
 
-## Reliability fix
-The catalogue retry action is bound before the first request. An initial Fetch failure therefore still leaves a working Try Again control.
+## Reliability fixes
+- The catalogue retry action is bound before the first request. An initial Fetch failure therefore still leaves a working Try Again control.
+- The product-details retry test waits for the product layout to become visible, not for the static placeholder name in the initial HTML.
+- Product-card loading is tested with a delayed Fetch response so the skeleton is observable before the data arrives.
+- Contact form controls use the full width of their grid column at tablet widths, preventing the 2px overflow that was found at 768px.
 
 ## Accessibility and safety
 - Loading states use status semantics and `aria-busy`.
@@ -33,5 +36,20 @@ The catalogue retry action is bound before the first request. An initial Fetch f
 - `css/components.css`
 - `evidence/test_d5_ux_states.py`
 
-## Browser test
-The Playwright test checks listing loading → ready, empty search results, initial network failure → successful retry, product-details loading/error/retry, product-card skeleton/error state, alert role and safe text handling, typed toast and dismiss, mobile overflow and uncaught JavaScript errors.
+## Automated verification — PASS
+
+GitHub Actions run:
+https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce/actions/runs/47425087272
+
+The Playwright test verifies:
+- Catalogue loading → ready, empty results, and initial request failure → successful retry.
+- Product-details loading → ready, and error → successful retry.
+- Product-card skeleton loading, image fallback and retryable error state.
+- Alert semantics and safe text rendering.
+- Typed toast feedback and dismiss control.
+- Mobile listing viewport and no uncaught JavaScript errors.
+
+The same workflow passed D1, D2, D3 and D4 again, then generated the updated responsive evidence: 18 screenshots, zero horizontal-overflow cases, zero broken images, zero JavaScript errors and zero non-200 responses.
+
+## Manual check still required
+Before final submission, perform a keyboard-only walkthrough of the loading/retry controls, toast dismissal, and cart interactions. D1–D5 automated browser coverage has passed, but manual keyboard review remains part of final sign-off.
