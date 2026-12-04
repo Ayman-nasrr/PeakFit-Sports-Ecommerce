@@ -1,0 +1,51 @@
+name: PeakFit Section 6 D6 Lighthouse Audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Project/Task6/performance/**'
+      - '.github/workflows/d6-performance.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    name: D6 Lighthouse baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: Project/Task5/PeakFit_Frontend/evidence/requirements-evidence.txt
+      - name: Install Lighthouse and browser dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r Project/Task5/PeakFit_Frontend/evidence/requirements-evidence.txt
+          python -m playwright install --with-deps chromium
+          npm install --global lighthouse@13.7.0
+          lighthouse --version
+      - name: Expose Playwright Chromium to Lighthouse
+        run: |
+          CHROME_PATH="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          echo "CHROME_PATH=$CHROME_PATH" >> "$GITHUB_ENV"
+      - name: Run Lighthouse baseline
+        run: python Project/Task6/performance/run_d6_lighthouse.py --stage baseline
+      - name: Upload D6 baseline audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: PeakFit-D6-Lighthouse-Baseline
+          path: Project/Task6/performance/runs/baseline/
+          if-no-files-found: error
+          retention-days: 90
