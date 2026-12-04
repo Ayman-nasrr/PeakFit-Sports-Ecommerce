@@ -37,9 +37,9 @@ export function setFormStatus(form, message, type = "success") {
   status.classList.toggle("is-error", type === "error");
 }
 
-export function notify(title, message) {
+export function notify(title, message, type = "success") {
   window.dispatchEvent(new CustomEvent("pf:toast", {
-    detail: { title, message }
+    detail: { title, message, type }
   }));
 }
 

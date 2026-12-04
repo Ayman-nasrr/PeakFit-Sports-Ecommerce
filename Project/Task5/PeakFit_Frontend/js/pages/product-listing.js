@@ -20,7 +20,7 @@ const ui = {
 };
 
 const state = {
-  products: [],
+  products: null,
   query: new URLSearchParams(location.search).get("q") || "",
   categories: [],
   minPrice: "",
@@ -30,12 +30,19 @@ const state = {
   page: 1
 };
 let searchTimer;
+let controlsBound = false;
 
 const categoryMap = {
   gym: "Gym & Strength",
   football: "Football & Team Sports",
   running: "Running & Activewear"
 };
+
+function toast(title, message, type = "info") {
+  window.dispatchEvent(new CustomEvent("pf:toast", {
+    detail: { title, message, type }
+  }));
+}
 
 function updateSearchInputs(value) {
   document.querySelectorAll("pf-site-header [data-header-search]").forEach((input) => {
@@ -52,6 +59,24 @@ function showState(name) {
   ui.grid.setAttribute("aria-busy", String(name === "loading"));
 }
 
+function applyUrlFilters() {
+  const params = new URLSearchParams(location.search);
+  const selectedCategory = categoryMap[params.get("category")];
+
+  document.querySelectorAll("[data-filter-category]").forEach((input) => {
+    input.checked = Boolean(selectedCategory && input.value === selectedCategory);
+  });
+
+  state.minPrice = params.get("minPrice") || "";
+  state.maxPrice = params.get("maxPrice") || "";
+  state.minRating = Number(params.get("rating") || 0);
+  ui.minPrice.value = state.minPrice;
+  ui.maxPrice.value = state.maxPrice;
+  ui.rating.value = String(state.minRating);
+  updateSearchInputs(state.query);
+  readFilters();
+}
+
 function readFilters() {
   state.categories = [...document.querySelectorAll("[data-filter-category]:checked")].map((input) => input.value);
   state.minPrice = ui.minPrice.value.trim();
@@ -61,6 +86,8 @@ function readFilters() {
 }
 
 function filteredProducts() {
+  if (!Array.isArray(state.products)) return [];
+
   const query = state.query.trim().toLocaleLowerCase();
   const result = state.products.filter((product) => {
     const nameMatch = !query || product.name.toLocaleLowerCase().includes(query);
@@ -78,6 +105,8 @@ function filteredProducts() {
 }
 
 function render() {
+  if (!Array.isArray(state.products)) return;
+
   const products = filteredProducts();
   const totalPages = Math.max(1, Math.ceil(products.length / PAGE_SIZE));
   state.page = Math.min(Math.max(state.page, 1), totalPages);
@@ -124,70 +153,66 @@ function clearAll() {
   updateSearchInputs("");
   readFilters();
   render();
-}
-
-async function retryLoad() {
-  showState("loading");
-  try {
-    state.products = await loadProducts({ refresh: true });
-    render();
-  } catch (error) {
-    console.error("Catalogue retry failed:", error);
-    showState("error");
-    ui.count.textContent = "Products could not be loaded";
+  if (Array.isArray(state.products)) {
+    toast("Filters cleared", "Showing all available products.", "info");
   }
 }
 
-async function initialize() {
+async function loadCatalogue({ refresh = false, announceSuccess = false } = {}) {
   showState("loading");
   ui.count.textContent = "Loading products...";
 
   try {
-    state.products = await loadProducts();
-    const params = new URLSearchParams(location.search);
-    const category = categoryMap[params.get("category")];
-    if (category) {
-      const checkbox = [...document.querySelectorAll("[data-filter-category]")].find((input) => input.value === category);
-      if (checkbox) checkbox.checked = true;
-    }
-    state.minPrice = params.get("minPrice") || "";
-    state.maxPrice = params.get("maxPrice") || "";
-    state.minRating = Number(params.get("rating") || 0);
-    ui.minPrice.value = state.minPrice;
-    ui.maxPrice.value = state.maxPrice;
-    ui.rating.value = String(state.minRating);
-    updateSearchInputs(state.query);
-    readFilters();
-
-    document.querySelectorAll("[data-filter-category]").forEach((input) => {
-      input.addEventListener("change", () => { readFilters(); state.page = 1; render(); });
-    });
-    [ui.minPrice, ui.maxPrice].forEach((input) => {
-      input.addEventListener("input", () => { readFilters(); debounceRender(); });
-    });
-    ui.rating.addEventListener("change", () => { readFilters(); state.page = 1; render(); });
-    ui.sort.addEventListener("change", () => { readFilters(); state.page = 1; render(); });
-
-    window.addEventListener("pf:search-input", (event) => {
-      state.query = String(event.detail?.query || "");
-      updateSearchInputs(state.query);
-      debounceRender();
-    });
-
-    ui.clearButtons.forEach((button) => button.addEventListener("click", clearAll));
-    ui.previous.addEventListener("click", () => {
-      if (state.page > 1) { state.page -= 1; render(); }
-    });
-    ui.next.addEventListener("click", () => {
-      const totalPages = Math.ceil(filteredProducts().length / PAGE_SIZE);
-      if (state.page < totalPages) { state.page += 1; render(); }
-    });
-    ui.retry.addEventListener("click", retryLoad);
+    state.products = await loadProducts({ refresh });
+    applyUrlFilters();
     render();
+    if (announceSuccess) {
+      toast("Catalogue updated", "Products have loaded successfully.", "success");
+    }
   } catch (error) {
     console.error("Catalogue load failed:", error);
+    state.products = null;
     showState("error");
     ui.count.textContent = "Products could not be loaded";
+    toast("Catalogue unavailable", "Please check your connection and try again.", "error");
   }
 }
+
+function bindControls() {
+  if (controlsBound) return;
+  controlsBound = true;
+
+  document.querySelectorAll("[data-filter-category]").forEach((input) => {
+    input.addEventListener("change", () => { readFilters(); state.page = 1; render(); });
+  });
+  [ui.minPrice, ui.maxPrice].forEach((input) => {
+    input.addEventListener("input", () => { readFilters(); debounceRender(); });
+  });
+  ui.rating.addEventListener("change", () => { readFilters(); state.page = 1; render(); });
+  ui.sort.addEventListener("change", () => { readFilters(); state.page = 1; render(); });
+
+  window.addEventListener("pf:search-input", (event) => {
+    state.query = String(event.detail?.query || "");
+    updateSearchInputs(state.query);
+    debounceRender();
+  });
+
+  ui.clearButtons.forEach((button) => button.addEventListener("click", clearAll));
+  ui.previous.addEventListener("click", () => {
+    if (state.page > 1) { state.page -= 1; render(); }
+  });
+  ui.next.addEventListener("click", () => {
+    const totalPages = Math.ceil(filteredProducts().length / PAGE_SIZE);
+    if (state.page < totalPages) { state.page += 1; render(); }
+  });
+
+  // Bind retry before the first request so it also works after an initial load failure.
+  ui.retry.addEventListener("click", () => loadCatalogue({ refresh: true, announceSuccess: true }));
+}
+
+function initialize() {
+  bindControls();
+  loadCatalogue();
+}
+
 initialize();

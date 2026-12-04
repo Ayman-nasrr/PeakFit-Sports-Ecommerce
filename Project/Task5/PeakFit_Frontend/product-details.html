@@ -16,7 +16,18 @@
 <main class="page-main" id="main-content">
 <div class="container">
 <pf-breadcrumb items="Home|Shop|Product details"></pf-breadcrumb>
-<section class="pf-product-layout" aria-labelledby="product-title">
+<div class="pf-state-panel pf-state-panel--loading" data-product-loading role="status">
+  <span class="pf-spinner" aria-hidden="true"></span>
+  <strong>Loading product details</strong>
+  <span>Please wait while we load this product.</span>
+</div>
+<div class="pf-state-panel pf-state-panel--error" data-product-error role="alert" hidden>
+  <span class="pf-state-icon" aria-hidden="true">!</span>
+  <h2>Product details unavailable</h2>
+  <p data-product-error-message>We could not load this product. Check your connection and try again.</p>
+  <button class="pf-btn pf-btn--primary" type="button" data-product-retry>Try again</button>
+</div>
+<section class="pf-product-layout" aria-labelledby="product-title" hidden>
 <div class="pf-product-gallery">
 <div class="pf-gallery-main"><img data-gallery-main src="assets/images/product-bands.svg" alt="Resistance bands product view" width="300" height="220"></div>
 <div class="pf-gallery-thumbs" data-gallery-thumbs aria-label="Product image gallery"></div>
@@ -52,7 +63,7 @@
 <p class="pf-add-feedback" data-add-feedback role="status" aria-live="polite" hidden></p>
 </div>
 </section>
-<section class="pf-reviews" aria-labelledby="reviews-title">
+<section class="pf-reviews" aria-labelledby="reviews-title" hidden>
 <div class="section-heading"><div><h2 class="section-title" id="reviews-title">Customer reviews</h2><p>Review summary area shown in the approved product-page design.</p></div><strong class="pf-detail-rating">★ 4.7 <span>based on 32 ratings</span></strong></div>
 <div class="pf-review-card"><h3>Sample review preview</h3><p>This area will display verified customer reviews. Review submission and buyer eligibility checks are implemented in the Cart &amp; Orders stage.</p></div>
 </section>

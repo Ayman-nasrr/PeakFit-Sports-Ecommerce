@@ -52,8 +52,8 @@ function render() {
   list.replaceChildren(...cart.map(createRow));
   empty.hidden=cart.length>0; list.hidden=cart.length===0; clear.disabled=cart.length===0;
 }
-function toast(title,message) {
-  window.dispatchEvent(new CustomEvent("pf:toast",{detail:{title,message}}));
+function toast(title,message,type="info") {
+  window.dispatchEvent(new CustomEvent("pf:toast",{detail:{title,message,type}}));
 }
 function openPanel(open) {
   if(!panel||!toggle) return;
@@ -78,13 +78,13 @@ function initialize() {
         const item=getCart().find(entry=>entry.key===key);
         result=item?updateCartItem(key,item.quantity-1):{ok:false};
       } else if(action.dataset.cartAction==="remove") result=removeCartItem(key);
-      if(result&&!result.ok&&result.message) toast("Cart update",result.message);
+      if(result&&!result.ok&&result.message) toast("Cart update",result.message,"error");
       render(); return;
     }
     if(event.target.closest("[data-cart-toggle]")) { openPanel(panel.hidden); return; }
     if(event.target.closest("[data-cart-close]")) { openPanel(false); toggle.focus(); return; }
     if(event.target.closest("[data-cart-clear]")) {
-      clearCart(); render(); toast("Cart cleared","All items have been removed from your cart.");
+      clearCart(); render(); toast("Cart cleared","All items have been removed from your cart.","success");
     }
   });
 
@@ -97,7 +97,7 @@ function initialize() {
   window.addEventListener("pf:add-to-cart",event=>{
     const result=addCartItem(event.detail); render();
     if(!result.ok) toast("Could not add item",result.message);
-    else if(!result.persistent) toast("Cart updated for this session","Browser storage is unavailable, so the cart may not survive a refresh.");
+    else if(!result.persistent) toast("Cart updated for this session","Browser storage is unavailable, so the cart may not survive a refresh.","warning");
   });
   window.addEventListener("pf:cart-updated",render);
   window.addEventListener("storage",event=>{if(event.key===CART_STORAGE_KEY) syncCartFromStorage();});

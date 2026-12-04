@@ -11,7 +11,7 @@ PeakFit Sports is a single-store B2C sports and fitness e-commerce project targe
 | 3 | Requirements Analysis & UML | Prepared |
 | 4 | UI/UX Design & Interactive Prototype | Prepared |
 | 5 | Front-End I: Pages, Components & Responsive Layout | Prepared; genuine commits from all team members remain required |
-| 6 | Front-End II: Interactivity, Validation & Performance | D1–D4 implemented and automated Chromium tests passed; D5–D6 remain |
+| 6 | Front-End II: Interactivity, Validation & Performance | D1–D5 implemented; D1–D4 tests passed and D5 browser validation running |
 | 7–12 | Back-End, Admin, Cart/Orders, Payment/Security, Testing/Deployment, Final Delivery | Planned |
 
 ## Section 5 front-end
@@ -28,11 +28,9 @@ Official section title: Front-End II: Interactivity, Validation & Performance.
 - D2: product galleries, variants, stock-aware quantity controls and Add-to-Cart feedback.
 - D3: client-side Register, Login and Contact validation with field-level errors and a password-strength hint.
 - D4: persistent mini-cart with header count/subtotal, quantity controls, remove/clear, localStorage persistence and cross-tab sync.
+- D5: catalogue and product loading/empty/error states, retry paths, typed toast notifications and accessible alerts.
 
-Latest successful Chromium test run:
-https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce/actions/runs/47418285692
-
-D5 and D6 remain pending. D3 validation is browser-side only; passwords are not stored and account authentication is not implemented. D4 is a front-end cart preview, not a real order or stock reservation.
+D6 remains pending. Authentication is browser-side only; D4 is a front-end cart preview, not a real order or stock reservation.
 
 ## Run locally
 

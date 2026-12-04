@@ -77,6 +77,9 @@ def main() -> int:
             assert item["variant"] == "Mixed resistance set" and item["unitPrice"] == 350
             assert "2 × Resistance Bands Set" in page.locator("[data-add-feedback]").inner_text()
             assert page.locator("pf-toast").evaluate("(el) => el.classList.contains('is-visible')")
+            assert page.locator("pf-toast").get_attribute("data-type") == "success"
+            page.locator("pf-toast [data-toast-dismiss]").click()
+            assert not page.locator("pf-toast").evaluate("(el) => el.classList.contains('is-visible')")
 
             quantity.fill("25")
             page.locator("[data-add-to-cart]").click()

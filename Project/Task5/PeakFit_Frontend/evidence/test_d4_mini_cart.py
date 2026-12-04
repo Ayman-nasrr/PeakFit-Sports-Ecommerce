@@ -86,6 +86,7 @@ def main() -> int:
 
             page.locator("[data-cart-toggle]").click()
             page.locator("[data-cart-clear]").click()
+            assert page.locator("pf-toast").get_attribute("data-type") == "success"
             wait_count(page,"0")
             assert page.locator("[data-cart-header-subtotal]").inner_text()=="EGP 0"
             assert page.locator("[data-mini-cart-empty]").is_visible()

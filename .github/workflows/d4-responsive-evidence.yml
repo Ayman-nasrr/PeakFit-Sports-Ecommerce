@@ -14,9 +14,9 @@ permissions:
 
 jobs:
   frontend-checks:
-    name: D1–D4 browser checks and responsive evidence
+    name: D1–D5 browser checks and responsive evidence
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -48,6 +48,10 @@ jobs:
         run: |
           cd Project/Task5/PeakFit_Frontend/evidence
           python test_d4_mini_cart.py
+      - name: Run Section 6 D5 UX states and feedback tests
+        run: |
+          cd Project/Task5/PeakFit_Frontend/evidence
+          python test_d5_ux_states.py
       - name: Capture responsive screenshots and create PDF
         run: |
           cd Project/Task5/PeakFit_Frontend/evidence

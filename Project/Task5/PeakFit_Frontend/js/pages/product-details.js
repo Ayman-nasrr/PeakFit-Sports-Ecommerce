@@ -11,12 +11,22 @@ const ui = {
   variants: el("[data-product-variants]"), quantity: el("[data-product-quantity]"),
   decrease: el("[data-quantity-decrease]"), increase: el("[data-quantity-increase]"),
   hint: el("[data-quantity-hint]"), quantityError: el("[data-quantity-error]"),
-  addButton: el("[data-add-to-cart]"), feedback: el("[data-add-feedback]")
+  addButton: el("[data-add-to-cart]"), feedback: el("[data-add-feedback]"),
+  loading: el("[data-product-loading]"), errorPanel: el("[data-product-error]"),
+  errorMessage: el("[data-product-error-message]"), retry: el("[data-product-retry]"),
+  layout: el(".pf-product-layout"), reviews: el(".pf-reviews")
 };
 let product;
 
-function toast(title, message) {
-  window.dispatchEvent(new CustomEvent("pf:toast", { detail: { title, message } }));
+function toast(title, message, type = "info") {
+  window.dispatchEvent(new CustomEvent("pf:toast", { detail: { title, message, type } }));
+}
+function setProductState(name, message = "") {
+  ui.loading.hidden = name !== "loading";
+  ui.errorPanel.hidden = name !== "error";
+  ui.layout.hidden = name !== "ready";
+  ui.reviews.hidden = name !== "ready";
+  if (name === "error") ui.errorMessage.textContent = message || "Please check your connection and try again.";
 }
 function showGalleryImage(index, gallery) {
   const image = gallery[index];
@@ -61,7 +71,7 @@ function quantityError(message) {
   ui.quantity.classList.add("is-invalid");
   ui.quantity.setAttribute("aria-invalid", "true");
   ui.quantity.focus();
-  toast("Check quantity", message);
+  toast("Check quantity", message, "error");
 }
 function validateQuantity() {
   const raw = ui.quantity.value.trim();
@@ -119,15 +129,16 @@ function addToCartPreview() {
     image: product.image, sku: product.sku, availableStock: Number(product.stock)
   };
 
-  // The D4 mini-cart subscribes to this event and persists the cart in localStorage.
   window.dispatchEvent(new CustomEvent("pf:add-to-cart", { detail: item }));
   const message = quantity + " × " + product.name +
-    (variant ? " (" + variant + ")" : "") + " added to your cart preview.";
+    (variant ? " (" + variant + ")" : "") + " added to your cart.";
   ui.feedback.textContent = message;
   ui.feedback.hidden = false;
-  toast("Added to cart", message);
+  toast("Added to cart", message, "success");
 }
-async function initialize() {
+async function loadProductDetails({ announceSuccess = false } = {}) {
+  setProductState("loading");
+  ui.addButton.disabled = true;
   try {
     product = await getProduct(productId);
     if (!product) throw new Error("This product could not be found in the catalogue.");
@@ -148,13 +159,14 @@ async function initialize() {
     ui.variants.disabled = !product.variants?.length;
 
     initializeQuantity();
-    ui.addButton.addEventListener("click", addToCartPreview);
+    setProductState("ready");
+    if (announceSuccess) toast("Product loaded", "Product details are ready.", "success");
   } catch (error) {
     console.error("Product details could not be loaded:", error);
-    ui.name.textContent = "Product details unavailable";
-    ui.description.textContent = error.message || "Please refresh the page and try again.";
-    ui.addButton.disabled = true;
-    toast("Product unavailable", "We could not load this product. Please try again.");
+    setProductState("error", "We could not load this product. Check your connection and try again.");
+    toast("Product unavailable", "We could not load this product. Please try again.", "error");
   }
 }
-initialize();
+
+ui.retry.addEventListener("click", () => loadProductDetails({ announceSuccess: true }));
+loadProductDetails();
