@@ -14,7 +14,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 def wait_count(page, expected: str) -> None:
-    page.wait_for_function("(value) => document.querySelector('[data-cart-count]')?.textContent === value", expected)
+    page.wait_for_function("(value) => document.querySelector('[data-cart-count]')?.textContent === value", arg=expected)
 
 def main() -> int:
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(ROOT)))
