@@ -446,7 +446,7 @@ pf-alert { display:block; margin-top:12px; }
   .pf-header-actions { gap:9px; font-size:10px; }
   .pf-header-actions .account-link { display:none; }
   .pf-cart-trigger { min-height:38px; padding:6px 9px; gap:6px; }
-  .pf-cart-header-subtotal { display:none; }
+  .pf-cart-header-subtotal { display:inline; font-size:10px; }
   .pf-mobile-toggle { display:inline-flex; align-items:center; gap:7px; }
   .pf-nav-row { display:none; border-top:1px solid var(--pf-border); }
   .pf-nav-row.is-open { display:block; }
