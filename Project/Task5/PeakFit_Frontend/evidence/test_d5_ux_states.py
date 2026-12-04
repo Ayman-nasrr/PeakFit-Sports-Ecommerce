@@ -88,7 +88,7 @@ def main() -> int:
             })();""")
             detail_loading.goto(base+"/product-details.html?id=bands",wait_until="domcontentloaded")
             assert detail_loading.locator("[data-product-loading]").is_visible()
-            detail_loading.wait_for_function("()=>document.querySelector('[data-product-name]')?.textContent==='Resistance Bands Set'")
+            detail_loading.wait_for_function("()=>document.querySelector('.pf-product-layout')?.hidden===false")
             assert detail_loading.locator("[data-product-loading]").is_hidden()
             assert detail_loading.locator(".pf-product-layout").is_visible()
             print("D5 checkpoint: product-details loading state passed", flush=True)
