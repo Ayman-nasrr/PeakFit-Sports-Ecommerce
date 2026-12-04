@@ -191,12 +191,40 @@ def main():
   server.shutdown(); server.server_close()
  summary={"stage":args.stage,"createdAtUtc":datetime.now(timezone.utc).isoformat(),"audits":audits}
  (out/"summary.json").write_text(json.dumps(summary,indent=2),encoding="utf-8")
- lines=["# D6 Lighthouse "+args.stage.title(),"", "| Page | Device | Performance | Accessibility | Best Practices | SEO |","|---|---|---:|---:|---:|---:|"]
+ lines=["# D6 Lighthouse "+args.stage.title(),"", "## Lighthouse category scores","","| Page | Device | Performance | Accessibility | Best Practices | SEO |","|---|---|---:|---:|---:|---:|"]
  for a in audits:
-  s=a["scores"]; lines.append(f"| {a['name']} | {a['device']} | {s['performance']} | {s['accessibility']} | {s['best-practices']} | {s['seo']} |")
- lines += ["","| Page | Device | FCP | LCP | Speed Index | TBT | CLS | Transfer size |","|---|---|---:|---:|---:|---:|---:|---:|"]
+  s=a["scores"]
+  lines.append(f"| {a['name']} | {a['device'].title()} | {s['performance']} | {s['accessibility']} | {s['best-practices']} | {s['seo']} |")
+ if args.stage=="compare" and args.baseline_dir:
+  before=json.loads((args.baseline_dir/"summary.json").read_text(encoding="utf-8"))["audits"]
+  before_by={x["id"]:x for x in before}
+  lines += ["","## Before / after performance comparison","","| Page | Device | Perf Before | Perf After | LCP Before | LCP After | CLS Before | CLS After | Size Before | Size After |","|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+  for a in audits:
+   b=before_by[a["id"]]
+   def kib(item):
+    value=item.get("metrics",{}).get("total-byte-weight",{}).get("value")
+    return f"{round(value/1024)} KiB" if isinstance(value,(int,float)) else "—"
+   lines.append(
+    f"| {a['name']} | {a['device'].title()} | {b['scores']['performance']} | {a['scores']['performance']} | "
+    f"{fmt(b,'largest-contentful-paint')} | {fmt(a,'largest-contentful-paint')} | "
+    f"{fmt(b,'cumulative-layout-shift')} | {fmt(a,'cumulative-layout-shift')} | {kib(b)} | {kib(a)} |"
+   )
+ lines += ["","## Current loading metrics","","| Page | Device | FCP | LCP | Speed Index | TBT | CLS | Transfer size |","|---|---|---:|---:|---:|---:|---:|---:|"]
  for a in audits:
-  lines.append("| "+a["name"]+" | "+a["device"]+" | "+" | ".join(fmt(a,k) for k in METRICS)+" |")
+  lines.append("| "+a["name"]+" | "+a["device"].title()+" | "+" | ".join(fmt(a,k) for k in METRICS)+" |")
+ lines += [
+  "",
+  "## Implemented improvements",
+  "1. Removed the remote Google Fonts CSS import and adopted a system-first font stack.",
+  "2. Replaced the nested CSS @import chain with one first-party stylesheet bundle.",
+  "3. Added asynchronous image decoding, high fetch priority and route-specific preload for the Product Details LCP image.",
+  "4. Replaced the short Product Details loading panel with a skeleton that reserves the page content area.",
+  "5. Reserved custom-element header height before JavaScript attaches, preventing a main-content layout shift.",
+  "",
+  "The local demo runs from Project/Task5/PeakFit_Frontend using python -m http.server 5500, then open http://localhost:5500.",
+  "",
+  "Lighthouse lab results may vary slightly between runs. Before and after use Lighthouse 13.7.0 and the same routes/device profiles."
+ ]
  (out/"D6_Lighthouse_Report.md").write_text("\n".join(lines),encoding="utf-8")
  report=pdf_report(args.stage,audits,out,args.baseline_dir)
  print("PDF:",report,flush=True); print("SUMMARY:",out/"summary.json",flush=True)
