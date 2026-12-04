@@ -6,12 +6,12 @@ Official section title: Front-End II: Interactivity, Validation & Performance.
 
 | ID | Deliverable | Expected result | Status |
 |---|---|---|---|
-| D1 | Search, Filter, Sort and Pagination | Search by name; category, price and rating filters; price and newest sorting; pagination; no full reload; JSON/API-ready data. | Implemented; automated Chromium tests passed. |
-| D2 | Product Details Interactions | Image gallery, variant selection, quantity selector, add-to-cart feedback. | Implemented; automated Chromium tests passed. |
-| D3 | Forms and Validation | Register, login and contact forms; field-level client validation; password strength hint. | Implemented; automated Chromium tests passed. Manual keyboard walkthrough pending. |
-| D4 | Mini Cart (UI State) | Header cart icon, item count and subtotal; localStorage cart state. | Implemented; automated Chromium tests passed. |
-| D5 | UX States | Loading, empty-result and error states; toast/alert messages for user actions. | Implemented; automated Chromium tests passed. |
-| D6 | Performance Report and Live Demo | Lighthouse before/after screenshots with at least 3 improvements; hosted or local demo URL; PDF report. | Pending |
+| D1 | Search, Filter, Sort and Pagination | Search by name; category, price and rating filters; price and newest sorting; pagination; no full reload; JSON/API-ready data. | Completed; automated Chromium tests passed. |
+| D2 | Product Details Interactions | Image gallery, variant selection, quantity selector, add-to-cart feedback. | Completed; automated Chromium tests passed. |
+| D3 | Forms and Validation | Register, login and contact forms; field-level client validation; password strength hint. | Completed; automated Chromium tests passed. Manual keyboard walkthrough pending. |
+| D4 | Mini Cart (UI State) | Header cart icon, item count and subtotal; localStorage cart state. | Completed; automated Chromium tests passed. |
+| D5 | UX States | Loading, empty-result and error states; toast/alert messages for user actions. | Completed; automated Chromium tests passed. |
+| D6 | Performance Report and Live Demo | Lighthouse before/after screenshots with at least 3 improvements; hosted or local demo URL; PDF report. | Completed; before/after report and local demo documented. |
 
 ## D1 — Search, Filter, Sort and Pagination
 - Product data is separate in `assets/data/products.json`.
@@ -49,26 +49,37 @@ Official section title: Front-End II: Interactivity, Validation & Performance.
 - Product details: loading panel, error panel, retry action and success/error notification.
 - Toast: info/success/warning/error variants, polite/assertive live-region behavior, auto-dismiss and a keyboard-accessible dismiss button.
 - Alert: text-safe rendering and status/alert semantics based on severity.
-- User actions emit typed feedback without replacing inline validation or empty/error panels.
 - Contact form controls fit their grid columns at tablet widths.
 - Test: `evidence/test_d5_ux_states.py`.
 
-## Latest automated verification — PASS
+## D6 — Performance Report and Live Demo
 
-GitHub Actions:
-https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce/actions/runs/47425087272
+### Measured Lighthouse results
 
-D1–D5 Chromium suites passed. The run also regenerated the responsive evidence:
-- 18 screenshots captured across six pages and three viewports.
-- Zero horizontal-overflow cases.
-- Zero broken images.
-- Zero JavaScript page errors.
-- Zero non-200 page responses.
+Lighthouse 13.7.0 was run before and after on the same four URL/device profiles.
 
-## Remaining work
-D1–D5 implementations and automated tests are complete. A manual keyboard-only walkthrough remains before final sign-off. D6 requires measured Lighthouse before/after evidence and a stable demo URL.
+| Page / Device | Performance Before | Performance After | LCP Before | LCP After | CLS Before | CLS After | Transfer Before | Transfer After |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Home / Mobile | 99 | 100 | 1.7 s | 0.9 s | 0.005 | 0 | 117 KiB | 70 KiB |
+| Home / Desktop | 100 | 100 | 0.5 s | 0.2 s | 0.001 | 0 | 117 KiB | 70 KiB |
+| Product Listing / Mobile | 99 | 100 | 1.7 s | 0.9 s | 0 | 0 | 125 KiB | 78 KiB |
+| Product Details / Mobile | 89 | 100 | 2.2 s | 1.2 s | 0.184 | 0.022 | 123 KiB | 77 KiB |
 
-The cart is a front-end preview only; it does not create an order or reserve real stock. Checkout, database persistence and payments belong to later sections.
+All four audited profiles reached Performance 100. Product Details mobile improved by 11 Lighthouse points; its LCP improved by about 45%, CLS decreased by about 88%, and transferred bytes decreased by about 37%. Mobile Home and Listing LCP improved by about 47%; desktop Home LCP improved by about 60%. Total Blocking Time remained 0 ms in all four profiles. Accessibility scores were unchanged between the matched before/after audits.
 
-## Run locally
-From `Project/Task5/PeakFit_Frontend`, run `python -m http.server 5500` and open `http://localhost:5500`.
+### Implemented improvements
+1. Removed the remote Google Fonts CSS import and adopted a system-first font stack.
+2. Replaced the nested CSS `@import` chain with one first-party stylesheet bundle. The source modules remain separately editable; run `scripts/build_css_bundle.py` after CSS source edits.
+3. Added asynchronous image decoding, high fetch priority and route-specific preload for the Product Details LCP image.
+4. Replaced the short Product Details loading panel with a skeleton that reserves the page content area.
+5. Reserved custom-element header height before JavaScript attaches, preventing a main-content layout shift.
+
+### Evidence and demo
+- [Successful D6 Lighthouse comparison workflow](https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce/actions/runs/47429073118)
+- [D1–D5 browser and responsive verification](https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce/actions/runs/47429073134)
+- The D6 artifact contains Lighthouse JSON reports, Markdown summary, four matched before/after screenshot pairs and the final PDF report.
+- Local demo: from `Project/Task5/PeakFit_Frontend`, run `python -m http.server 5500` and open `http://localhost:5500`.
+
+## Final Section 6 status
+
+D1–D6 implementations and automated browser/performance evidence are complete. A manual keyboard-only walkthrough remains before final course submission. Authentication is browser-side only; the D4 cart is a front-end preview and does not create orders or reserve real stock. Backend, checkout, database persistence and payments belong to later sections.
