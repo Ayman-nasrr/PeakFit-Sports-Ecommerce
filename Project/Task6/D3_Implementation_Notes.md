@@ -1,7 +1,7 @@
 # Section 6 — D3 Forms and Validation
 
 ## Official requirement
-Register, login and contact forms must be validated on the client. Helpful error messages must appear next to each field, and the registration password must have a strength hint.
+Register, login and contact forms must be validated on the client. Helpful error messages must appear next to each field, and the password strength hint must be visible on the registration form.
 
 ## Implemented pages
 
@@ -30,10 +30,24 @@ Register, login and contact forms must be validated on the client. Helpful error
 ## Reusable validation helpers
 - \`js/utils/form-validation.js\` contains email validation, field error management, form status, toast notification and password-strength scoring.
 - Each field uses \`aria-invalid\` and \`aria-describedby\`; errors appear beside the corresponding input.
-- The auth and contact page modules contain only page-specific rules and submission flow.
+- The auth and contact page modules contain only page-specific validation rules and submission flow.
+
+## Automated Chromium tests — PASS
+The Playwright test \`evidence/test_d3_forms.py\` verifies:
+- Register required fields, email and password rules.
+- Password strength feedback and confirmation mismatch.
+- Terms acceptance and success message.
+- Password show/hide.
+- Login email/password validation and feedback.
+- Contact name, email, topic and message-length validation.
+- Mobile layout at 390px with no horizontal overflow.
+- No uncaught JavaScript page errors.
+
+Latest successful workflow:
+https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce/actions/runs/47415224293
+
+## Manual check still required
+Before final submission, manually test each form using Tab, Shift+Tab, Enter and Space, and check that error messages are announced and that keyboard focus moves to the first invalid field.
 
 ## Security and scope boundary
-No passwords or account data are stored in localStorage, sessionStorage or another client-side store. A successful check is not account creation or authentication. Secure account creation, password hashing, session management and server-side validation belong to Section 7.
-
-## Browser test
-\`evidence/test_d3_forms.py\` tests register, login and contact validation, strength feedback, password visibility, valid and invalid submissions, mobile layout and JavaScript errors.
+No passwords or account data are stored in localStorage, sessionStorage or another client-side store. A successful check is not account creation or authentication. Secure account creation, password hashing, session management, server-side validation and actual contact-message delivery belong to backend work.
