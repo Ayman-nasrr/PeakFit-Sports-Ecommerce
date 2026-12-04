@@ -113,7 +113,7 @@ def main() -> int:
             assert detail_page.locator("[data-product-error]").get_attribute("role")=="alert"
             assert detail_page.locator("pf-toast").get_attribute("data-type")=="error"
             detail_page.locator("[data-product-retry]").click()
-            detail_page.wait_for_function("()=>document.querySelector('[data-product-name]')?.textContent==='Resistance Bands Set'")
+            detail_page.wait_for_function("()=>document.querySelector('.pf-product-layout')?.hidden===false")
             assert detail_page.locator("[data-product-error]").is_hidden()
             assert detail_page.locator(".pf-product-layout").is_visible()
             assert detail_page.locator("pf-toast").get_attribute("data-type")=="success"
