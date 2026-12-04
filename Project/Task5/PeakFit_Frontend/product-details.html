@@ -16,10 +16,28 @@
 <main class="page-main" id="main-content">
 <div class="container">
 <pf-breadcrumb items="Home|Shop|Product details"></pf-breadcrumb>
-<div class="pf-state-panel pf-state-panel--loading" data-product-loading role="status">
-  <span class="pf-spinner" aria-hidden="true"></span>
-  <strong>Loading product details</strong>
-  <span>Please wait while we load this product.</span>
+<div class="pf-product-loading" data-product-loading role="status" aria-live="polite">
+  <span class="visually-hidden">Loading product details. Please wait.</span>
+  <div class="pf-product-loading-grid" aria-hidden="true">
+    <div class="pf-product-loading-gallery">
+      <div class="pf-product-loading-image"></div>
+      <div class="pf-product-loading-thumbs"><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="pf-product-loading-summary">
+      <span class="pf-product-loading-line pf-product-loading-line--eyebrow"></span>
+      <span class="pf-product-loading-line pf-product-loading-line--title"></span>
+      <span class="pf-product-loading-line pf-product-loading-line--rating"></span>
+      <span class="pf-product-loading-line pf-product-loading-line--price"></span>
+      <span class="pf-product-loading-line pf-product-loading-line--text"></span>
+      <span class="pf-product-loading-line pf-product-loading-line--text-short"></span>
+      <span class="pf-product-loading-line pf-product-loading-line--field"></span>
+      <div class="pf-product-loading-actions"><span></span><span></span></div>
+    </div>
+  </div>
+  <div class="pf-product-loading-reviews" aria-hidden="true">
+    <span class="pf-product-loading-line"></span>
+    <span class="pf-product-loading-line pf-product-loading-line--text-short"></span>
+  </div>
 </div>
 <div class="pf-state-panel pf-state-panel--error" data-product-error role="alert" hidden>
   <span class="pf-state-icon" aria-hidden="true">!</span>
@@ -29,7 +47,7 @@
 </div>
 <section class="pf-product-layout" aria-labelledby="product-title" hidden>
 <div class="pf-product-gallery">
-<div class="pf-gallery-main"><img data-gallery-main src="assets/images/product-bands.svg" alt="Resistance bands product view" width="300" height="220"></div>
+<div class="pf-gallery-main"><img data-gallery-main src="assets/images/product-bands.svg" alt="Resistance bands product view" width="300" height="220" fetchpriority="high" decoding="async"></div>
 <div class="pf-gallery-thumbs" data-gallery-thumbs aria-label="Product image gallery"></div>
 <p class="pf-gallery-caption" data-gallery-caption aria-live="polite">Image 1 of 1</p>
 </div>

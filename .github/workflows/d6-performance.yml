@@ -1,19 +1,21 @@
-name: PeakFit Section 6 D6 Lighthouse Audit
+name: PeakFit Section 6 D6 Lighthouse Comparison
 
 on:
   push:
     branches: [main]
     paths:
+      - 'Project/Task5/PeakFit_Frontend/**'
       - 'Project/Task6/performance/**'
       - '.github/workflows/d6-performance.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   lighthouse:
-    name: D6 Lighthouse baseline
+    name: D6 Lighthouse before / after
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -40,12 +42,24 @@ jobs:
         run: |
           CHROME_PATH="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
           echo "CHROME_PATH=$CHROME_PATH" >> "$GITHUB_ENV"
-      - name: Run Lighthouse baseline
-        run: python Project/Task6/performance/run_d6_lighthouse.py --stage baseline
-      - name: Upload D6 baseline audit
-        uses: actions/upload-artifact@v4
+      - name: Download immutable D6 baseline
+        uses: actions/download-artifact@v4
         with:
           name: PeakFit-D6-Lighthouse-Baseline
-          path: Project/Task6/performance/runs/baseline/
+          run-id: 47427748878
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: Project/Task6/performance/baseline-artifact
+      - name: Build the consolidated production stylesheet
+        run: python Project/Task5/PeakFit_Frontend/scripts/build_css_bundle.py
+      - name: Run Lighthouse before / after comparison
+        run: |
+          python Project/Task6/performance/run_d6_lighthouse.py \
+            --stage compare \
+            --baseline-dir Project/Task6/performance/baseline-artifact
+      - name: Upload D6 comparison, PDF and screenshot evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: PeakFit-D6-Performance-Comparison
+          path: Project/Task6/performance/runs/compare/
           if-no-files-found: error
           retention-days: 90

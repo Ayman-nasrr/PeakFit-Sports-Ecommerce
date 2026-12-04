@@ -45,7 +45,7 @@ class PFProductCard extends HTMLElement {
       '<article class="pf-product-card">' +
         '<a href="product-details.html?id=' + encodeURIComponent(product.id) + '" aria-label="View ' + escapeHtml(product.name) + ' details">' +
           '<div class="pf-product-image">' +
-            '<img src="' + escapeHtml(product.image) + '" alt="' + escapeHtml(product.alt) + '" width="300" height="220" loading="lazy">' +
+            '<img src="' + escapeHtml(product.image) + '" alt="' + escapeHtml(product.alt) + '" width="300" height="220" loading="lazy" decoding="async">' +
             '<span class="pf-product-tag">' + escapeHtml(product.tag) + '</span>' +
           '</div>' +
           '<div class="pf-product-info">' +

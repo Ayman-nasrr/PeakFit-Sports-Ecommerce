@@ -1,5 +1,4 @@
 /* PeakFit Sports | D4 Style Guide tokens. Keep these values as the UI source of truth. */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 :root {
   --pf-navy: #14283D;
   --pf-blue: #2F6BDE;
@@ -14,7 +13,7 @@
   --pf-warning: #A66B12;
   --pf-danger: #C43D3D;
   --pf-info: #2F6BDE;
-  --pf-font: 'Inter', Arial, sans-serif;
+  --pf-font: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --pf-h1: 36px;
   --pf-h2: 28px;
   --pf-h3: 22px;

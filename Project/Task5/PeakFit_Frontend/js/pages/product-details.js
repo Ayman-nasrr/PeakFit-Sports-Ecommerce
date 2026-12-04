@@ -31,6 +31,9 @@ function setProductState(name, message = "") {
 function showGalleryImage(index, gallery) {
   const image = gallery[index];
   if (!image) return;
+  ui.mainImage.fetchPriority = "high";
+  ui.mainImage.decoding = "async";
+  ui.mainImage.loading = "eager";
   ui.mainImage.src = image.src;
   ui.mainImage.alt = image.alt || product.alt;
   ui.thumbs.querySelectorAll("button").forEach((button) => {
@@ -52,7 +55,7 @@ function renderGallery(item) {
     button.setAttribute("aria-label", "Show product image " + (index + 1));
     button.setAttribute("aria-pressed", String(index === 0));
     const img = document.createElement("img");
-    img.src = image.src; img.alt = ""; img.loading = "lazy";
+    img.src = image.src; img.alt = ""; img.loading = "lazy"; img.decoding = "async"; img.width = 80; img.height = 64;
     button.append(img);
     button.addEventListener("click", () => showGalleryImage(index, gallery));
     ui.thumbs.append(button);
