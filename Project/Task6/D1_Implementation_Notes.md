@@ -1,25 +1,33 @@
-# Section 6 — Implementation Notes
+# Section 6 — D1 Implementation Notes
 
-## D1 — Search, Filter, Sort and Pagination
-- Catalogue records are stored in \`assets/data/products.json\`.
-- \`js/data/product-repository.js\` loads catalogue data using Fetch and exposes API-ready functions.
-- Header search is debounced and filters by product name without reloading the page.
-- Category, minimum/maximum price and minimum rating filters combine.
-- Sort choices include recommended, price low-to-high, price high-to-low and newest first.
-- Pagination displays six products per page.
-- Loading, empty and error states are included.
-- Automated browser test: \`evidence/test_d1_catalogue.py\`.
+## Official requirements
+- Search by product name.
+- Filter by category, price range and rating.
+- Sort by price and newest.
+- Pagination or infinite scroll.
+- Results update without a full page reload.
+- Data comes from JSON or an API layer that can be replaced by the real backend.
 
-## D2 — Product Details Interactions
-- Each product has a JSON-driven image gallery with selectable thumbnails (3 or 4 images per product).
-- Variants are populated from each product's variants array.
-- Quantity controls support whole numbers and enforce stock availability.
-- Out-of-stock products disable quantity selection and Add to Cart.
-- A valid Add to Cart action emits a structured \`pf:add-to-cart\` event and displays inline + toast feedback.
-- D4 Mini Cart will subscribe to the event and persist the cart. D2 does not persist cart data yet.
-- Automated browser test: \`evidence/test_d2_product_details.py\`.
+## Implementation
+1. Catalogue records are stored in \`assets/data/products.json\`.
+2. \`js/data/product-repository.js\` loads catalogue data using Fetch and exposes API-ready functions.
+3. Header search is debounced and filters by product name without reloading the page.
+4. Category, minimum/maximum price and minimum rating filters combine using AND logic.
+5. Sort choices include recommended, price low-to-high, price high-to-low and newest first.
+6. Pagination displays six products per page.
+7. Loading, empty and error states are included.
 
-## Browser test notes
-The GitHub Actions workflow runs D1 and D2 tests before rebuilding responsive D4 evidence. Tests cover search, combinable filters, sort, pagination, empty states, gallery switching on all products, variant selection, quantity boundaries, add-to-cart feedback/event payload, out-of-stock behavior and uncaught page errors.
+## Automated Chromium results — PASS
+- Name search updates results without page reload.
+- Category + price + rating filters combine correctly.
+- Price ascending and descending sorting work.
+- Newest-first sorting uses sample \`createdAt\` values.
+- Pagination updates the product grid without navigation.
+- Empty-result state and filter reset work.
+- No uncaught JavaScript page errors.
 
-The sample \`createdAt\` values in the mock JSON are demonstration data for newest-first sort, not production catalogue timestamps.
+GitHub Actions:
+https://github.com/Ayman-nasrr/PeakFit-Sports-Ecommerce/actions/runs/47412327190
+
+## Remaining check
+A manual keyboard-only walkthrough should be performed before final submission.
