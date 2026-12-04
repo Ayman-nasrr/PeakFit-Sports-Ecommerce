@@ -28,10 +28,12 @@ def main() -> int:
             page.set_default_timeout(8000)
             page.set_default_navigation_timeout(12000)
             page.on("pageerror", lambda error: errors.append(str(error)))
-            def delay_catalogue(route):
-                time.sleep(0.45)
-                route.continue_()
-            page.route("**/assets/data/products.json", delay_catalogue)
+            page.add_init_script("""(() => {
+              const nativeFetch = window.fetch.bind(window);
+              window.fetch = (...args) => new Promise((resolve, reject) => {
+                window.setTimeout(() => nativeFetch(...args).then(resolve, reject), 900);
+              });
+            })();""")
             page.goto(base+"/products.html",wait_until="domcontentloaded")
             assert page.locator("[data-loading-state]").is_visible()
             assert page.locator("[data-product-grid]").get_attribute("aria-busy")=="true"
@@ -39,7 +41,6 @@ def main() -> int:
             assert page.locator("[data-loading-state]").is_hidden()
             assert page.locator("[data-product-grid]").is_visible()
             assert page.locator("pf-product-card[aria-busy='true']").count()==0
-            page.unroute("**/assets/data/products.json")
             print("D5 checkpoint: catalogue loading state passed", flush=True)
 
             # Empty result and recovery after clearing filters.
@@ -60,7 +61,6 @@ def main() -> int:
             def fail_once(route):
                 attempts["count"] += 1
                 if attempts["count"] == 1:
-                    time.sleep(0.25)
                     route.abort()
                 else:
                     route.continue_()
@@ -103,7 +103,6 @@ def main() -> int:
             def detail_fail_once(route):
                 detail_attempts["count"] += 1
                 if detail_attempts["count"] == 1:
-                    time.sleep(0.35)
                     route.abort()
                 else:
                     route.continue_()
