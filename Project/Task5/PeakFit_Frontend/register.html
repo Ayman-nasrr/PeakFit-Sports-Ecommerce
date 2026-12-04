@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14283D">
+  <meta name="description" content="Create a PeakFit Sports customer account.">
+  <title>Create Account | PeakFit Sports</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/auth.js"></script>
+</head>
+<body data-page="register">
+  <a class="visually-hidden" href="#main-content">Skip to content</a>
+  <pf-site-header></pf-site-header>
+  <main class="page-main" id="main-content">
+    <div class="container">
+      <pf-breadcrumb items="Home|Create account"></pf-breadcrumb>
+      <section class="pf-auth-layout" aria-labelledby="register-title">
+        <div class="pf-auth-heading">
+          <span class="eyebrow">Join the PeakFit community</span>
+          <h1 class="page-title" id="register-title">Create your account</h1>
+          <p class="lead">Set up your customer profile to make your shopping experience easier.</p>
+        </div>
+        <form class="pf-auth-card" data-register-form novalidate>
+          <div class="pf-form-status" data-form-status role="status" aria-live="polite" hidden></div>
+          <div class="pf-form-field">
+            <label for="register-name">Full name</label>
+            <input class="pf-input" id="register-name" name="fullName" type="text" placeholder="Your full name" autocomplete="name" required minlength="2" aria-describedby="register-name-error">
+            <p class="pf-field-error" id="register-name-error" data-error-for="fullName" hidden></p>
+          </div>
+          <div class="pf-form-field">
+            <label for="register-email">Email address</label>
+            <input class="pf-input" id="register-email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required aria-describedby="register-email-error">
+            <p class="pf-field-error" id="register-email-error" data-error-for="email" hidden></p>
+          </div>
+          <div class="pf-form-field">
+            <label for="register-password">Password</label>
+            <div class="pf-password-wrap">
+              <input class="pf-input" id="register-password" name="password" type="password" placeholder="Create a password" autocomplete="new-password" required aria-describedby="register-password-help register-password-error">
+              <button class="pf-password-toggle" type="button" data-toggle-password="register-password" aria-label="Show password">Show</button>
+            </div>
+            <div class="pf-password-strength" aria-live="polite">
+              <div class="pf-strength-bars" aria-hidden="true">
+                <span class="pf-strength-bar" data-strength-bar></span>
+                <span class="pf-strength-bar" data-strength-bar></span>
+                <span class="pf-strength-bar" data-strength-bar></span>
+                <span class="pf-strength-bar" data-strength-bar></span>
+                <span class="pf-strength-bar" data-strength-bar></span>
+              </div>
+              <span class="pf-strength-label">Strength: <strong data-password-strength>Not entered</strong></span>
+            </div>
+            <p class="pf-help" id="register-password-help">Use at least 8 characters with uppercase, lowercase and a number.</p>
+            <p class="pf-field-error" id="register-password-error" data-error-for="password" hidden></p>
+          </div>
+          <div class="pf-form-field">
+            <label for="register-confirm-password">Confirm password</label>
+            <div class="pf-password-wrap">
+              <input class="pf-input" id="register-confirm-password" name="confirmPassword" type="password" placeholder="Enter your password again" autocomplete="new-password" required aria-describedby="register-confirm-error">
+              <button class="pf-password-toggle" type="button" data-toggle-password="register-confirm-password" aria-label="Show password">Show</button>
+            </div>
+            <p class="pf-field-error" id="register-confirm-error" data-error-for="confirmPassword" hidden></p>
+          </div>
+          <div class="pf-terms-field">
+            <label class="pf-checkbox-label" for="register-terms">
+              <input id="register-terms" name="terms" type="checkbox" required aria-describedby="register-terms-error">
+              <span>I agree to the terms and conditions.</span>
+            </label>
+            <p class="pf-field-error" id="register-terms-error" data-error-for="terms" hidden></p>
+          </div>
+          <button class="pf-btn pf-btn--primary pf-btn--full" type="submit">Create account</button>
+          <p class="pf-auth-switch">Already have an account? <a href="login.html">Sign in</a></p>
+          <p class="pf-auth-note">Front-end validation preview. Account creation and secure password handling will be connected in Section 7.</p>
+        </form>
+      </section>
+    </div>
+  </main>
+  <pf-site-footer></pf-site-footer>
+  <pf-toast class="pf-toast"></pf-toast>
+</body>
+</html>

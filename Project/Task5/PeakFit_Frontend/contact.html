@@ -20,7 +20,7 @@
       <header>
         <span class="eyebrow">We are here to help</span>
         <h1 class="page-title">Contact PeakFit</h1>
-        <p class="lead">Have a question about a product or the store? Use the form layout below to tell us what you need.</p>
+        <p class="lead">Have a question about a product or the store? Send us a message using the form below.</p>
       </header>
       <section class="pf-contact-layout" aria-label="Contact details and message form">
         <aside class="pf-contact-info">
@@ -28,17 +28,38 @@
           <p>For product guidance, catalogue questions or general enquiries, send a message using the contact form.</p>
           <p><strong>Store:</strong><br>PeakFit Sports — Online Store, Egypt</p>
           <p><strong>What to include:</strong><br>Product name, your question and the best way to follow up.</p>
-          <p class="pf-help pf-dark-help">This is a front-end page preview. A real support inbox and message delivery will be configured in later stages.</p>
+          <p class="pf-help pf-dark-help">This form validates your message in the browser. Message delivery will be connected in a later backend stage.</p>
         </aside>
-        <form class="pf-contact-form" data-contact-form>
-          <pf-alert variant="info" title="Contact form preview" message="The layout and reusable form fields are part of Section 5. Message delivery is not connected yet."></pf-alert>
+        <form class="pf-contact-form" data-contact-form novalidate>
+          <div class="pf-form-status" data-form-status role="status" aria-live="polite" hidden></div>
           <div class="pf-form-row">
-            <div class="pf-form-field"><label for="contact-name">Full name</label><input class="pf-input" id="contact-name" name="name" type="text" placeholder="Your name" required></div>
-            <div class="pf-form-field"><label for="contact-email">Email address</label><input class="pf-input" id="contact-email" name="email" type="email" placeholder="name@example.com" required></div>
+            <div class="pf-form-field">
+              <label for="contact-name">Full name</label>
+              <input class="pf-input" id="contact-name" name="name" type="text" placeholder="Your name" autocomplete="name" required minlength="2" aria-describedby="contact-name-error">
+              <p class="pf-field-error" id="contact-name-error" data-error-for="name" hidden></p>
+            </div>
+            <div class="pf-form-field">
+              <label for="contact-email">Email address</label>
+              <input class="pf-input" id="contact-email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required aria-describedby="contact-email-error">
+              <p class="pf-field-error" id="contact-email-error" data-error-for="email" hidden></p>
+            </div>
           </div>
-          <div class="pf-form-field"><label for="contact-topic">Topic</label><select class="pf-select" id="contact-topic" name="topic"><option>Product question</option><option>Order enquiry</option><option>General question</option></select></div>
-          <div class="pf-form-field"><label for="contact-message">Message</label><textarea class="pf-textarea" id="contact-message" name="message" placeholder="How can we help?" required></textarea></div>
-          <div><button class="pf-btn pf-btn--primary" type="submit">Send message <span aria-hidden="true">→</span></button></div>
+          <div class="pf-form-field">
+            <label for="contact-topic">Topic</label>
+            <select class="pf-select" id="contact-topic" name="topic" required aria-describedby="contact-topic-error">
+              <option value="">Choose a topic</option>
+              <option value="product">Product question</option>
+              <option value="order">Order enquiry</option>
+              <option value="general">General question</option>
+            </select>
+            <p class="pf-field-error" id="contact-topic-error" data-error-for="topic" hidden></p>
+          </div>
+          <div class="pf-form-field">
+            <label for="contact-message">Message</label>
+            <textarea class="pf-textarea" id="contact-message" name="message" placeholder="How can we help?" required minlength="20" aria-describedby="contact-message-error"></textarea>
+            <p class="pf-field-error" id="contact-message-error" data-error-for="message" hidden></p>
+          </div>
+          <div><button class="pf-btn pf-btn--primary" type="submit">Validate message <span aria-hidden="true">→</span></button></div>
         </form>
       </section>
     </div>

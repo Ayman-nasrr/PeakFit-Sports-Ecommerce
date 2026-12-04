@@ -8,11 +8,14 @@ class PFSiteHeader extends HTMLElement {
       ["football", "Football & Team Sports", "products.html?category=football"],
       ["running", "Running & Activewear", "products.html?category=running"],
       ["about", "About", "about.html"],
-      ["contact", "Contact", "contact.html"]
+      ["contact", "Contact", "contact.html"],
+      ["account", "Sign in", "login.html"]
     ];
     const navMarkup = navItems.map(([key, label, href]) => {
       const active = (key === "home" && currentPage === "home") ||
-        (key === "shop" && currentPage === "shop") || key === currentPage;
+        (key === "shop" && currentPage === "shop") ||
+        (key === "account" && ["login", "register"].includes(currentPage)) ||
+        key === currentPage;
       return '<a href="' + href + '" ' + (active ? 'aria-current="page"' : "") + '>' + label + "</a>";
     }).join("");
 
@@ -29,7 +32,7 @@ class PFSiteHeader extends HTMLElement {
             '<svg class="pf-search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
           '</form>' +
           '<div class="pf-header-actions">' +
-            '<span class="pf-header-action is-planned account-link" aria-disabled="true" title="Account pages are implemented in Section 7">Account</span>' +
+            '<a class="pf-header-action account-link" href="login.html">Account</a>' +
             '<span class="pf-header-action is-planned" aria-disabled="true" title="Cart preview is implemented in Section 6">Cart <span class="pf-cart-count">0</span></span>' +
             '<button class="pf-mobile-toggle" type="button" aria-expanded="false" aria-controls="pf-main-nav"><span aria-hidden="true">☰</span><span class="visually-hidden">Toggle navigation</span></button>' +
           '</div>' +

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14283D">
+  <meta name="description" content="Sign in to your PeakFit Sports account.">
+  <title>Sign In | PeakFit Sports</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/auth.js"></script>
+</head>
+<body data-page="login">
+  <a class="visually-hidden" href="#main-content">Skip to content</a>
+  <pf-site-header></pf-site-header>
+  <main class="page-main" id="main-content">
+    <div class="container">
+      <pf-breadcrumb items="Home|Sign in"></pf-breadcrumb>
+      <section class="pf-auth-layout pf-auth-layout--login" aria-labelledby="login-title">
+        <div class="pf-auth-heading">
+          <span class="eyebrow">Welcome back</span>
+          <h1 class="page-title" id="login-title">Sign in to PeakFit</h1>
+          <p class="lead">Enter your account details to continue.</p>
+        </div>
+        <form class="pf-auth-card" data-login-form novalidate>
+          <div class="pf-form-status" data-form-status role="status" aria-live="polite" hidden></div>
+          <div class="pf-form-field">
+            <label for="login-email">Email address</label>
+            <input class="pf-input" id="login-email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required aria-describedby="login-email-error">
+            <p class="pf-field-error" id="login-email-error" data-error-for="email" hidden></p>
+          </div>
+          <div class="pf-form-field">
+            <label for="login-password">Password</label>
+            <div class="pf-password-wrap">
+              <input class="pf-input" id="login-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required aria-describedby="login-password-error">
+              <button class="pf-password-toggle" type="button" data-toggle-password="login-password" aria-label="Show password">Show</button>
+            </div>
+            <p class="pf-field-error" id="login-password-error" data-error-for="password" hidden></p>
+          </div>
+          <button class="pf-btn pf-btn--primary pf-btn--full" type="submit">Sign in</button>
+          <p class="pf-auth-switch">New to PeakFit? <a href="register.html">Create an account</a></p>
+          <p class="pf-auth-note">Front-end validation preview. Account authentication will be connected in Section 7.</p>
+        </form>
+      </section>
+    </div>
+  </main>
+  <pf-site-footer></pf-site-footer>
+  <pf-toast class="pf-toast"></pf-toast>
+</body>
+</html>
