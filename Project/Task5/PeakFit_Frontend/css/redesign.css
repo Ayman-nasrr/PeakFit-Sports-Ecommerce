@@ -178,6 +178,14 @@ pf-product-card { display:block; min-width:0; height:100%; }
 .pf-product-image::after { position:absolute; right:14%; bottom:17px; left:14%; height:12px; border-radius:50%; background:rgba(20,40,61,.09); content:""; filter:blur(7px); }
 .pf-product-image img { position:relative; z-index:1; width:88%; height:100%; max-height:170px; object-fit:contain; transition:transform .3s ease; }
 .pf-product-card:hover .pf-product-image img { transform:scale(1.045); }
+.pf-product-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:stretch;
+  gap:16px;
+}
+.pf-product-grid .pf-product-image { height:176px; }
+
 .pf-product-tag {
   position:absolute; top:12px; left:12px; z-index:2; max-width:calc(100% - 24px); padding:6px 9px;
   overflow:hidden; border:1px solid rgba(47,107,222,.12); border-radius:999px;
